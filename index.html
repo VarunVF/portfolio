@@ -194,13 +194,12 @@
             </div>
           </div>
           <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col">
-            <pre class="code-thumb rounded-lg mb-4" aria-label="Example code using glgame2d"><code><i>// A window, a tilemap and a player that collides with it</i>
-glgame2d::Window window{ 640, 480, <b>"glgame2d"</b>, glgame2d::Window::WINDOWED };
-glgame2d::Renderer renderer{};
-glgame2d::Tilemap tilemap{ <b>"assets/map/map.tmj"</b> };
-
-glgame2d::Texture texture{ <b>"assets/player.png"</b> };
-glgame2d::Entity player{ glgame2d::Sprite{ { 0, 0 }, { 32, 32 }, &amp;texture } };</code></pre>
+            <video class="project-thumb project-thumb-wide game-thumb rounded-lg mb-4" autoplay muted loop playsinline
+              preload="metadata" poster="assets/projects/glgame2d-poster.jpg" width="960" height="720"
+              aria-label="A character jumping across a tile-based level in the glgame2d demo">
+              <source src="assets/projects/glgame2d.webm" type="video/webm" />
+              <source src="assets/projects/glgame2d.mp4" type="video/mp4" />
+            </video>
             <h3 class="primary-text-col font-mono font-semibold text-lg mb-2">glgame2d</h3>
             <p class="desc-text text-sm mb-4 flex-1">
               A 2D game framework in C++ on OpenGL, with sprite and font rendering, Tiled tilemaps, collision and audio.
