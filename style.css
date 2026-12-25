@@ -120,6 +120,18 @@ a.glass-card:hover {
     }
 }
 
+/* Pixel-art gameplay clip: keep pixels crisp, frame the ground rather than the sky */
+.game-thumb {
+    image-rendering: pixelated;
+    object-position: 50% 70%;
+}
+
+@media (min-width: 64rem) {
+    .game-thumb.project-thumb-wide {
+        object-position: 50% 70%;
+    }
+}
+
 /* Buttons */
 .btn {
     display: inline-flex;
@@ -266,27 +278,6 @@ section {
     .hero-tagline {
         font-size: 1.375rem;
     }
-}
-
-/* Code sample used in place of a screenshot */
-.code-thumb {
-    flex: none;
-    padding: 1.25rem;
-    overflow-x: auto;
-    background: var(--surface);
-    color: rgba(226, 232, 240, 0.85);
-    font-size: 0.8125rem;
-    line-height: 1.7;
-}
-
-.code-thumb i {
-    font-style: normal;
-    color: rgba(226, 232, 240, 0.5);
-}
-
-.code-thumb b {
-    font-weight: 400;
-    color: #fbbf24;
 }
 
 /* Experience */
