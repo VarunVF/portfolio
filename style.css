@@ -146,18 +146,48 @@ body {
     }
 }
 
-/* Links to the sections of this page */
+/* Links to the sections of this page. Stays at the top while scrolling. */
 .section-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    margin-top: 2.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 0 1.5rem;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--line);
     color: var(--accent);
+}
+
+/* One row; on phones it swipes sideways */
+.section-links > div {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.section-links a {
+    flex-shrink: 0;
+    padding: 0.75rem 0;
 }
 
 .section-links a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+@media (max-width: 40rem) {
+    .section-links {
+        padding: 0;
+    }
+
+    .section-links > div {
+        padding: 0 1.5rem;
+    }
+}
+
+/* Keep headings clear of the sticky links */
+html {
+    scroll-padding-top: 3rem;
 }
 
 .bottom-bar {
