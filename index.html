@@ -22,55 +22,34 @@
   <link rel="stylesheet" href="output.css">
 </head>
 
-<body class="h-full" style="background: var(--bg-primary);">
+<body class="h-full">
   <div id="app-root" class="primary-text-col w-full detail-font relative z-10">
     <!-- NAV -->
-    <header class="fixed top-bar top-0 left-0 w-full z-50">
-      <nav class="px-6 py-4 flex justify-between items-center"><a href="#hero"
-          class="accent-col font-mono font-bold text-lg" id="nav-logo">varun</a>
-        <div class="hidden md:flex items-center gap-8"><a href="#about"
-            class="nav-link primary-text-col relative font-mono text-sm tracking-wide opacity-70 hover:opacity-100 transition-opacity">about</a>
-          <a href="#projects"
-            class="nav-link primary-text-col relative font-mono text-sm tracking-wide opacity-70 hover:opacity-100 transition-opacity">projects</a>
-          <a href="#experience"
-            class="nav-link primary-text-col relative font-mono text-sm tracking-wide opacity-70 hover:opacity-100 transition-opacity">experience</a>
-          <a href="#games"
-            class="nav-link primary-text-col relative font-mono text-sm tracking-wide opacity-70 hover:opacity-100 transition-opacity">games</a>
-          <a href="#skills"
-            class="nav-link primary-text-col relative font-mono text-sm tracking-wide opacity-70 hover:opacity-100 transition-opacity">skills</a>
-          <a href="#blog"
-            class="nav-link primary-text-col relative font-mono text-sm tracking-wide opacity-70 hover:opacity-100 transition-opacity">blog</a>
-          <a href="#contact"
-            class="nav-link primary-text-col relative font-mono text-sm tracking-wide opacity-70 hover:opacity-100 transition-opacity">contact</a>
+    <header class="top-bar">
+      <nav aria-label="Site">
+        <a href="/" class="site-title">Varun's Projects</a>
+        <div class="site-links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/portfolio/" class="active" aria-current="page">Portfolio</a>
+          <a href="/about/">About</a>
         </div>
-        <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Toggle menu" style="cursor: pointer">
-          <img src="icons/menu.svg" alt="" width="24" height="24" />
-        </button>
       </nav>
-      <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3">
-        <a href="#about" class="primary-text-col font-mono text-sm py-2 opacity-70 hover:opacity-100">about</a>
-        <a href="#projects" class="primary-text-col font-mono text-sm py-2 opacity-70 hover:opacity-100">projects</a>
-        <a href="#experience" class="primary-text-col font-mono text-sm py-2 opacity-70 hover:opacity-100">experience</a>
-        <a href="#games" class="primary-text-col font-mono text-sm py-2 opacity-70 hover:opacity-100">games</a>
-        <a href="#skills" class="primary-text-col font-mono text-sm py-2 opacity-70 hover:opacity-100">skills</a>
-        <a href="#blog" class="primary-text-col font-mono text-sm py-2 opacity-70 hover:opacity-100">blog</a>
-        <a href="#contact" class="primary-text-col font-mono text-sm py-2 opacity-70 hover:opacity-100">contact</a>
-      </div>
     </header><!-- HERO -->
     <section id="hero">
       <div class="hero-grid max-w-6xl mx-auto">
         <div>
-          <h1 class="primary-text-col font-mono font-bold text-4xl sm:text-5xl md:text-6xl leading-tight mb-4">Varun Ravi</h1>
-          <p class="hero-tagline font-mono mb-3">I build kernels, languages and game engines</p>
-          <p class="desc-text font-mono text-sm mb-10">
+          <h1 class="primary-text-col font-bold text-4xl sm:text-5xl md:text-6xl leading-tight mb-4">Varun Ravi</h1>
+          <p class="hero-tagline mb-3">I build kernels, languages and game engines</p>
+          <p class="desc-text mb-10">
             Year 1 Computer Science @ NUS<br />Available for internships, May to July 2027
           </p>
           <div class="flex flex-wrap gap-4">
-            <a href="#projects" class="btn px-6 py-3 rounded-lg font-mono text-sm font-semibold">View Projects</a>
+            <a href="#projects" class="btn px-6 py-3 rounded-lg text-sm font-bold">View Projects</a>
             <a href="https://github.com/VarunVF" target="_blank" rel="noopener noreferrer"
-              class="btn transparent-btn px-6 py-3 rounded-lg font-mono text-sm font-semibold">GitHub</a>
+              class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">GitHub</a>
             <a href="varun-ravi-resume.pdf" target="_blank" rel="noopener noreferrer"
-              class="btn transparent-btn px-6 py-3 rounded-lg font-mono text-sm font-semibold">Resume</a>
+              class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">Resume</a>
             
           </div>
         </div>
@@ -83,25 +62,32 @@
             <figcaption>engine</figcaption></figure>
         </div>
       </div>
+      <nav class="section-links max-w-6xl mx-auto" aria-label="On this page">
+        <a href="#about">About me</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#games">Games</a>
+        <a href="#skills">Skills</a>
+        <a href="#blog">Articles</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </section><!-- ABOUT / INTRO -->
     <section id="about">
       <div class="max-w-4xl mx-auto">
-        <div class="flex items-center gap-4 mb-12">
-          <h2 id="about-heading-text" class="primary-text-col font-mono font-bold text-2xl sm:text-3xl">About Me</h2>
+        <div class="flex items-center gap-4 mb-6 sm:mb-8">
+          <h2 id="about-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">About Me</h2>
         </div>
-        <div class="vim-buffer">
-          <div class="vim-content-wrapper">
-            <div class="vim-content" id="vim-content-about">
-              Hi there! I'm a CS student who likes building at the layers people don't always see. Right now that's an
-              x86-64 kernel in C, a math language in Rust and a 2D game engine in C++.<br />
-              <br />
-              My most-used project is a tool that moves brushes between painting apps, because I draw too and wanted to
-              keep mine when switching software.<br />
-            </div>
-          </div>
-          <div class="vim-status"><span>about.txt</span></div>
+        <div class="about-text">
+          <p>
+            Hi there! I'm a CS student who likes building at the layers people don't always see. Right now that's an
+            x86-64 kernel in C, a math language in Rust and a 2D game engine in C++.
+          </p>
+          <p>
+            My most-used project is a tool that moves brushes between painting apps, because I draw too and wanted to
+            keep mine when switching software.
+          </p>
         </div>
-        <ul class="highlights font-mono text-sm mt-8 flex flex-col gap-3">
+        <ul class="highlights mt-8 flex flex-col gap-3">
           <li><span class="accent-col">Open source</span>
             <span class="desc-text">Merged into the C3 compiler:</span>
             <a href="https://github.com/c3lang/c3c/pull/2729" target="_blank" rel="noopener noreferrer" class="inline-link">c3c #2729</a>
@@ -116,132 +102,110 @@
     </section><!-- PROJECTS -->
     <section id="projects">
       <div class="max-w-6xl mx-auto">
-        <div class="flex items-center gap-4 mb-12">
-          <h2 id="projects-heading-text" class="primary-text-col font-mono font-bold text-2xl sm:text-3xl">Projects</h2>
+        <div class="flex items-center gap-4 mb-6 sm:mb-8">
+          <h2 id="projects-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Projects</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projects-grid">
           <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col">
-            <img src="assets/projects/kernel.png" alt="Screenshot of the x86-64 kernel shell"
-              class="project-thumb project-thumb-wide rounded-lg mb-4" />
-            <h3 class="primary-text-col font-mono font-semibold text-lg mb-2">x86-64 Kernel</h3>
-            <p class="desc-text text-sm mb-4 flex-1">
+            <figure class="shot">
+              <img src="assets/projects/kernel.png" alt="Screenshot of the x86-64 kernel shell"
+                class="project-thumb project-thumb-wide" />
+              <figcaption class="font-mono">C, x86-64 assembly, Limine, QEMU</figcaption>
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2">x86-64 Kernel</h3>
+            <p class="desc-text mb-4 flex-1">
               A hobby x86-64 kernel in C, booted with Limine. It currently has paging, physical and virtual memory
               management, a kernel heap, APIC interrupts, and preemptive multitasking. It starts up a small interactive
               shell which renders to the framebuffer.
             </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="skill-badge green-skill-badge text-xs font-mono px-3 py-1 rounded-full">C</span>
-              <span class="skill-badge green-skill-badge text-xs font-mono px-3 py-1 rounded-full">x86-64
-                Assembly</span>
-              <span class="skill-badge green-skill-badge text-xs font-mono px-3 py-1 rounded-full">Limine</span>
-              <span class="skill-badge green-skill-badge text-xs font-mono px-3 py-1 rounded-full">QEMU</span>
-            </div>
-            <div class="flex gap-3">
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
               <a href="https://github.com/VarunVF/x64-kernel" target="_blank" rel="noopener noreferrer"
-                class="btn px-4 py-2 rounded-lg font-mono text-xs font-semibold">
-                <img src="icons/github.svg" alt="" width="14" height="14" />
-                GitHub
-              </a>
+                class="inline-link">GitHub</a>
             </div>
           </div>
           <div class="glass-card rounded-xl p-6 flex flex-col">
-            <img src="assets/projects/brush-converter.png" alt="Screenshot of Brush Converter Tool"
-              class="project-thumb rounded-lg mb-4" />
-            <h3 class="primary-text-col font-mono font-semibold text-lg mb-2">Brush Converter
+            <figure class="shot">
+              <img src="assets/projects/brush-converter.png" alt="Screenshot of Brush Converter Tool"
+                class="project-thumb" />
+              <figcaption class="font-mono">Python, reverse engineering</figcaption>
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2">Brush Converter
             </h3>
-            <p class="desc-text text-sm mb-4 flex-1">
+            <p class="desc-text mb-4 flex-1">
               Moves digital art brushes between painting apps. Imports from 5 apps (Procreate, Photoshop, Clip Studio Paint,
               GIMP and Medibang) and exports to 3. Some formats are undocumented, so I had to dig into the files myself.
               Over 250 downloads. I wrote up how I made its Photoshop parser faster in
               <a href="https://varunvf.github.io/blog/is-python-slow/" target="_blank" rel="noopener noreferrer"
                 class="inline-link">Is Python Really That Slow?</a>
             </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="skill-badge blue-skill-badge text-xs font-mono px-3 py-1 rounded-full">Python</span>
-              <span class="skill-badge blue-skill-badge text-xs font-mono px-3 py-1 rounded-full">Reverse
-                Engineering</span>
-              <span class="skill-badge blue-skill-badge text-xs font-mono px-3 py-1 rounded-full">File Formats</span>
-            </div>
-            <div class="flex gap-3">
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
               <a href="https://github.com/VarunVF/brush_converter" target="_blank" rel="noopener noreferrer"
-                class="btn px-4 py-2 rounded-lg font-mono text-xs font-semibold">
-                <img src="icons/github.svg" alt="" width="14" height="14" />
-                GitHub
-              </a>
+                class="inline-link">GitHub</a>
               <a href="https://github.com/VarunVF/brush_converter/releases/latest" target="_blank" rel="noopener noreferrer"
-                class="btn transparent-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold">
-                Download for Windows
-              </a>
+                class="inline-link">Download for Windows</a>
             </div>
           </div>
           <div class="glass-card rounded-xl p-6 flex flex-col">
-            <img src="assets/projects/mathfp.svg" alt="Screenshot of MathFP" class="project-thumb rounded-lg mb-4" />
-            <h3 class="primary-text-col font-mono font-semibold text-lg mb-2">MathFP</h3>
-            <p class="desc-text text-sm mb-4 flex-1">
+            <figure class="shot">
+              <img src="assets/projects/mathfp.svg" alt="Screenshot of MathFP" class="project-thumb" />
+              <figcaption class="font-mono">Rust</figcaption>
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2">MathFP</h3>
+            <p class="desc-text mb-4 flex-1">
               A functional scripting language written in Rust, designed to look and feel like math. The lexer and parser
               are handwritten to give better error messages with line and column numbers. Expressions can also be
               transpiled to typeset LaTeX. Over 130 tests run in CI.
             </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="skill-badge purple-skill-badge text-xs font-mono px-3 py-1 rounded-full">Rust</span>
-              <span class="skill-badge purple-skill-badge text-xs font-mono px-3 py-1 rounded-full">Interpreters</span>
-              <span class="skill-badge purple-skill-badge text-xs font-mono px-3 py-1 rounded-full">Functional</span>
-            </div>
-            <div class="flex gap-3">
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
               <a href="https://github.com/VarunVF/mathfp-rs" target="_blank" rel="noopener noreferrer"
-                class="btn px-4 py-2 rounded-lg font-mono text-xs font-semibold">
-                <img src="icons/github.svg" alt="" width="14" height="14" />
-                GitHub
-              </a>
+                class="inline-link">GitHub</a>
             </div>
           </div>
           <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col">
-            <video class="project-thumb project-thumb-wide game-thumb rounded-lg mb-4" autoplay muted loop playsinline
-              preload="metadata" poster="assets/projects/glgame2d-poster.jpg" width="960" height="720"
-              aria-label="A character jumping across a tile-based level in the glgame2d demo">
-              <source src="assets/projects/glgame2d.webm" type="video/webm" />
-              <source src="assets/projects/glgame2d.mp4" type="video/mp4" />
-            </video>
-            <h3 class="primary-text-col font-mono font-semibold text-lg mb-2">glgame2d</h3>
-            <p class="desc-text text-sm mb-4 flex-1">
+            <figure class="shot">
+              <video class="project-thumb project-thumb-wide game-thumb" autoplay muted loop playsinline
+                preload="metadata" poster="assets/projects/glgame2d-poster.jpg" width="960" height="720"
+                aria-label="A character jumping across a tile-based level in the glgame2d demo">
+                <source src="assets/projects/glgame2d.webm" type="video/webm" />
+                <source src="assets/projects/glgame2d.mp4" type="video/mp4" />
+              </video>
+              <figcaption class="font-mono">C++, OpenGL, Emscripten</figcaption>
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2">glgame2d</h3>
+            <p class="desc-text mb-4 flex-1">
               A 2D game framework in C++ on OpenGL, with sprite and font rendering, Tiled tilemaps, collision and audio.
               It builds for desktop and the web, and has about 40 Catch2 tests. Maze Runner uses a 3D extension of it.
             </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="skill-badge orange-skill-badge text-xs font-mono px-3 py-1 rounded-full">C++</span>
-              <span class="skill-badge orange-skill-badge text-xs font-mono px-3 py-1 rounded-full">OpenGL</span>
-              <span class="skill-badge orange-skill-badge text-xs font-mono px-3 py-1 rounded-full">Emscripten</span>
-            </div>
-            <div class="flex gap-3">
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
               <a href="https://github.com/VarunVF/glgame2d" target="_blank" rel="noopener noreferrer"
-                class="btn px-4 py-2 rounded-lg font-mono text-xs font-semibold">
-                <img src="icons/github.svg" alt="" width="14" height="14" />
-                GitHub
-              </a>
+                class="inline-link">GitHub</a>
             </div>
           </div>
         </div>
-        <p class="desc-text font-mono text-sm mt-8">
+        <p class="desc-text mt-8">
           Also built: a <a href="https://github.com/VarunVF/chip8" target="_blank" rel="noopener noreferrer"
             class="inline-link">CHIP-8 emulator</a> in C, a <a href="https://github.com/VarunVF/RayTracing" target="_blank"
-            rel="noopener noreferrer" class="inline-link">multithreaded ray tracer</a> in C++, and <a
+            rel="noopener noreferrer" class="inline-link">multithreaded ray tracer</a> in C++, <a
             href="https://github.com/VarunVF/cpu-design" target="_blank" rel="noopener noreferrer"
-            class="inline-link">an assembler</a> for a CPU I designed with a friend.
+            class="inline-link">an assembler</a> for a CPU I designed with a friend, and <a
+            href="https://github.com/VarunVF/earshot" target="_blank" rel="noopener noreferrer"
+            class="inline-link">Earshot</a>, an offline Android music player for practising along to songs, built with
+          Claude Code.
         </p>
       </div>
     </section><!-- EXPERIENCE -->
     <section id="experience">
       <div class="max-w-4xl mx-auto">
-        <div class="flex items-center gap-4 mb-12">
-          <h2 class="primary-text-col font-mono font-bold text-2xl sm:text-3xl">Experience</h2>
+        <div class="flex items-center gap-4 mb-6 sm:mb-8">
+          <h2 class="primary-text-col font-bold text-2xl sm:text-3xl">Experience</h2>
         </div>
         <div class="job">
-          <div class="job-head font-mono">
-            <h3 class="primary-text-col font-semibold">Project Team Lead</h3>
-            <span class="desc-text text-sm">Dec 2024 – Mar 2026</span>
+          <div class="job-head">
+            <h3 class="primary-text-col font-bold">Project Team Lead</h3>
+            <span class="desc-text">Dec 2024 – Mar 2026</span>
           </div>
-          <p class="accent-col font-mono text-sm mb-3">Singapore Army, 6AMB Innovation Project Team</p>
-          <ul class="job-list desc-text text-sm">
+          <p class="accent-col mb-3">Singapore Army, 6AMB Innovation Project Team</p>
+          <ul class="job-list desc-text">
             <li>Took over as sole developer after the original leads left, then recommended and helped onboard a new teammate</li>
             <li>Led development of a new front-end for FIRMS, a portable AI-powered marksmanship trainer that gives trainers
               and trainees real-time feedback</li>
@@ -249,12 +213,12 @@
           </ul>
         </div>
         <div class="job">
-          <div class="job-head font-mono">
-            <h3 class="primary-text-col font-semibold">Intern</h3>
-            <span class="desc-text text-sm">Dec 2023</span>
+          <div class="job-head">
+            <h3 class="primary-text-col font-bold">Intern</h3>
+            <span class="desc-text">Dec 2023</span>
           </div>
-          <p class="accent-col font-mono text-sm mb-3">Rohde &amp; Schwarz</p>
-          <ul class="job-list desc-text text-sm">
+          <p class="accent-col mb-3">Rohde &amp; Schwarz</p>
+          <ul class="job-list desc-text">
             <li>Built Python scripts with a tkinter GUI that parse and update HTML test reports automatically, replacing manual edits</li>
           </ul>
         </div>
@@ -262,38 +226,38 @@
     </section><!-- GAMES -->
     <section id="games">
       <div class="max-w-6xl mx-auto">
-        <div class="flex items-center gap-4 mb-12">
-          <h2 id="games-heading-text" class="primary-text-col font-mono font-bold text-2xl sm:text-3xl">Games</h2>
+        <div class="flex items-center gap-4 mb-6 sm:mb-8">
+          <h2 id="games-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Games</h2>
         </div>
         <a href="https://varunvf.itch.io/ashbang" target="_blank" rel="noopener noreferrer"
           class="glass-card rounded-xl game-feature">
           <img src="assets/ashbang.jpg" alt="Two fire-keepers outside a dark castle in Ashbang" width="1280" height="720" />
           <div class="p-6 flex flex-col gap-3">
-            <h3 class="primary-text-col font-mono font-semibold text-lg">Ashbang</h3>
-            <p class="accent-col font-mono text-sm">7th of 21 at NUSGDG Gamecraft 2026</p>
-            <p class="desc-text text-sm">
+            <h3 class="primary-text-col font-bold text-lg">Ashbang</h3>
+            <p class="accent-col">7th of 21 at NUSGDG Gamecraft 2026</p>
+            <p class="desc-text">
               A dark 2D platformer where your flashbangs light the room and reveal hidden steps. Made in Godot in a team of
               3. I built the first version of Level 2, improved the controls, sketched designs and hand-drew some of the
               pixel art.
             </p>
-            <div><span class="btn px-4 py-2 rounded-lg font-mono text-xs font-semibold">Play in browser</span></div>
+            <div><span class="inline-link">Play in browser</span></div>
           </div>
         </a>
         <a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank" rel="noopener noreferrer"
           class="glass-card rounded-xl p-6 game-award">
           <div>
-            <h3 class="primary-text-col font-mono font-semibold text-lg mb-2">Make Jelly</h3>
-            <p class="accent-col font-mono text-sm">Overall Champion, NUS CFG x Garena Ultimate Hackathon 2026</p>
+            <h3 class="primary-text-col font-bold text-lg mb-2">Make Jelly</h3>
+            <p class="accent-col">Overall Champion, NUS CFG x Garena Ultimate Hackathon 2026</p>
           </div>
-          <p class="desc-text text-sm">
+          <p class="desc-text">
             A Roblox incremental tycoon game, made in a team of 3. I worked on the game concept and playtesting.
           </p>
         </a>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <a href="https://varunvf.itch.io/samsara-tiles" target="_blank"
             class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between">
-            <h3 class="primary-text-col font-mono font-semibold">Samsara Tiles</h3>
-            <p class="desc-text text-sm">
+            <h3 class="primary-text-col font-bold">Samsara Tiles</h3>
+            <p class="desc-text">
               A 2D platformer where something changes on each loop of the level. Made in 3 days for GMTK Game Jam 2025
               with mineralwater07 (map design). Written in C++ with a small framework I made on top of SDL2, plus its own
               tile-based level editor.
@@ -305,8 +269,8 @@
           </a>
           <a href="https://varunvf.itch.io/maze-runner" target="_blank"
             class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between">
-            <h3 class="primary-text-col font-mono font-semibold">Maze Runner</h3>
-            <p class="desc-text text-sm">
+            <h3 class="primary-text-col font-bold">Maze Runner</h3>
+            <p class="desc-text">
               A timed 3D maze: collect every item before the clock runs out. Written from scratch in C++ and OpenGL, on a
               3D extension of my glgame2d framework.
             </p>
@@ -317,8 +281,8 @@
           </a>
           <a href="https://varunvf.itch.io/graph-it" target="_blank"
             class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between">
-            <h3 class="primary-text-col font-mono font-semibold">Graph It!</h3>
-            <p class="desc-text text-sm">
+            <h3 class="primary-text-col font-bold">Graph It!</h3>
+            <p class="desc-text">
               Function graphing game: pick the function(s) whose graph fits the given points. Made in 3 days for Mini Jam
               #183 (Calculations). Written in Python using pygame-ce.
             </p>
@@ -327,126 +291,79 @@
             </div>
           </a>
         </div>
-        <div class="mt-12 text-center"><!-- View itch.io Profile-->
-          <a href="https://varunvf.itch.io/" target="_blank"
-            class="btn transparent-btn px-8 py-3 rounded-lg font-mono text-sm font-semibold">
-            View itch.io Profile
-            <img src="icons/rarrow.svg" alt="" width="16" height="16" />
-          </a>
-        </div>
+        <p class="mt-8"><a href="https://varunvf.itch.io/" target="_blank" rel="noopener noreferrer" class="inline-link">View my itch.io profile</a></p>
       </div>
     </section><!-- SKILLS -->
     <section id="skills">
       <div class="max-w-4xl mx-auto">
-        <div class="flex items-center gap-4 mb-12">
-          <h2 id="skills-heading-text" class="primary-text-col font-mono font-bold text-2xl sm:text-3xl">Skills</h2>
+        <div class="flex items-center gap-4 mb-6 sm:mb-8">
+          <h2 id="skills-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Skills</h2>
         </div>
-        <dl class="skill-list font-mono text-sm">
+        <dl class="skill-list">
           <div class="skill-row">
-            <dt class="primary-text-col">C</dt>
-            <dd class="desc-text">x86-64 kernel, CHIP-8 emulator, c3c compiler fix</dd>
-          </div>
-          <div class="skill-row">
-            <dt class="primary-text-col">C++</dt>
-            <dd class="desc-text">ray tracer, <a href="https://github.com/VarunVF/glgame2d" target="_blank" rel="noopener noreferrer"
-                class="inline-link">glgame2d</a> (2D game framework on OpenGL)</dd>
-          </div>
-          <div class="skill-row">
-            <dt class="primary-text-col">Rust</dt>
-            <dd class="desc-text">MathFP interpreter</dd>
-          </div>
-          <div class="skill-row">
-            <dt class="primary-text-col">Python</dt>
-            <dd class="desc-text">brush converter, Graph It! (Pygame)</dd>
-          </div>
-          <div class="skill-row">
-            <dt class="primary-text-col">x86-64 assembly</dt>
-            <dd class="desc-text">kernel GDT, IDT and paging setup</dd>
+            <dt class="primary-text-col">Languages</dt>
+            <dd class="desc-text">C, C++, Rust, Python, x86-64 assembly</dd>
           </div>
           <div class="skill-row">
             <dt class="primary-text-col">Tools</dt>
             <dd class="desc-text">Git, GDB, Linux, CMake, Make, QEMU</dd>
           </div>
+          <div class="skill-row">
+            <dt class="primary-text-col">Also used</dt>
+            <dd class="desc-text">Java, OpenGL, GLSL, JavaScript, Godot</dd>
+          </div>
         </dl>
-        <p class="desc-text font-mono text-sm mt-8">Also used: Java, OpenGL, GLSL, JavaScript, Godot</p>
       </div>
     </section><!-- BLOG -->
     <section id="blog">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex items-center gap-4 mb-12">
-          <h2 id="blog-heading-text" class="primary-text-col font-mono font-bold text-2xl sm:text-3xl">Latest Articles
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-center gap-4 mb-6 sm:mb-8">
+          <h2 id="blog-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Latest Articles
           </h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <a href="https://varunvf.github.io/blog/cell-80/" target="_blank" rel="noopener noreferrer"
-            class="blog-card glass-card rounded-xl p-6 flex flex-col group">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs px-2 py-0.5 rounded font-mono"
-                style="background: rgba(168,85,247,0.08); color: #a855f7;">Languages</span>
-              <time datetime="2026-10-20" class="desc-text text-xs font-mono">Oct 20, 2026</time>
+        <ul class="article-list">
+          <li>
+            <time datetime="2026-10-20" class="desc-text">Oct 20, 2026</time>
+            <div>
+              <a href="https://varunvf.github.io/blog/cell-80/" class="inline-link">I Tried Making an Esolang - Here's How it Went</a>
+              <p class="desc-text">My experience of trying to design and implement an esolang concept.</p>
             </div>
-            <h3
-              class="primary-text-col font-mono font-semibold mb-2 group-hover:text-[var(--accent)] transition-colors">
-              I Tried Making an Esolang - Here's How it Went</h3>
-            <p class="desc-text text-sm flex-1 mb-4">
-              My experience of trying to design and implement an esolang concept.
-            </p>
-          </a>
-          <a href="https://varunvf.github.io/blog/is-python-slow/" target="_blank" rel="noopener noreferrer"
-            class="blog-card glass-card rounded-xl p-6 flex flex-col group">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs px-2 py-0.5 rounded font-mono"
-                style="background: rgba(59,130,246,0.08); color: var(--accent-secondary);">Performance</span>
-              <time datetime="2026-05-14" class="desc-text text-xs font-mono">May 14, 2026</time>
+          </li>
+          <li>
+            <time datetime="2026-05-14" class="desc-text">May 14, 2026</time>
+            <div>
+              <a href="https://varunvf.github.io/blog/is-python-slow/" class="inline-link">Is Python Really That Slow?</a>
+              <p class="desc-text">Profiling a slow brush loader, and finding out what was really to blame.</p>
             </div>
-            <h3
-              class="primary-text-col font-mono font-semibold mb-2 group-hover:text-[var(--accent)] transition-colors">
-              Is Python Really That Slow?</h3>
-            <p class="desc-text text-sm flex-1 mb-4">
-              Profiling a slow brush loader, and finding out what was really to blame.
-            </p>
-          </a>
-          <a href="https://varunvf.github.io/blog/rust-cpp/" target="_blank" rel="noopener noreferrer"
-            class="blog-card glass-card rounded-xl p-6 flex flex-col group">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs px-2 py-0.5 rounded font-mono"
-                style="background: rgba(0,229,160,0.08); color: var(--accent);">Systems</span>
-              <time datetime="2026-03-16" class="desc-text text-xs font-mono">Mar 16, 2026</time>
+          </li>
+          <li>
+            <time datetime="2026-03-16" class="desc-text">Mar 16, 2026</time>
+            <div>
+              <a href="https://varunvf.github.io/blog/rust-cpp/" class="inline-link">What Rust Taught Me About Writing Better C++</a>
+              <p class="desc-text">Borrowing concepts from Rust like pattern matching, Option, and Result to write better C++ code.</p>
             </div>
-            <h3
-              class="primary-text-col font-mono font-semibold mb-2 group-hover:text-[var(--accent)] transition-colors">
-              What Rust Taught Me About Writing Better C++</h3>
-            <p class="desc-text text-sm flex-1 mb-4">
-              Borrowing concepts from Rust like pattern matching, Option, and Result to write better C++ code.
-            </p>
-          </a>
-        </div>
+          </li>
+        </ul>
         <!-- View all posts -->
-        <div class="mt-12 text-center">
-          <a href="https://varunvf.github.io/blog/" target="_blank"
-            class="btn transparent-btn px-8 py-3 rounded-lg font-mono text-sm font-semibold">
-            View All Articles
-            <img src="icons/rarrow.svg" alt="" width="16" height="16" />
-          </a>
-        </div>
+        <p class="mt-8"><a href="https://varunvf.github.io/blog/" class="inline-link">View all articles</a></p>
       </div>
     </section><!-- FOOTER / CONTACT -->
     <footer id="contact" class="bottom-bar">
       <div class="max-w-4xl mx-auto">
-        <h2 class="primary-text-col font-mono font-bold text-2xl sm:text-3xl mb-4">Contact</h2>
+        <h2 class="primary-text-col font-bold text-2xl sm:text-3xl mb-4">Contact</h2>
         <p class="desc-text mb-5">Looking for a summer 2027 software engineering internship, especially in systems, embedded or games. Email is the best way to reach me.</p>
-        <p class="font-mono text-lg mb-5">
+        <p class="text-lg mb-5">
           <a id="link-email" href="mailto:iyervarunravi@gmail.com" class="inline-link"><span
               id="email-display">iyervarunravi@gmail.com</span></a>
         </p>
-        <p class="font-mono text-sm flex flex-wrap gap-x-3 gap-y-2 mb-10">
+        <p class="text-sm flex flex-wrap gap-x-3 gap-y-2 mb-10">
           <a href="https://www.linkedin.com/in/varun-ravi-878461286/" target="_blank" rel="noopener noreferrer" class="inline-link">LinkedIn</a>
           <span class="desc-text" aria-hidden="true">·</span>
           <a href="https://github.com/VarunVF" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a>
           <span class="desc-text" aria-hidden="true">·</span>
           <a href="varun-ravi-resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-link">Resume</a>
         </p>
-        <p class="desc-text font-mono text-xs">
+        <p class="desc-text text-xs">
           © 2026 Varun Ravi ·
           <a href="https://github.com/VarunVF/portfolio" target="_blank" rel="noopener noreferrer"
             class="hover:text-[var(--accent)] transition-colors">Site source</a>
