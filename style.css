@@ -250,6 +250,17 @@ a.glass-card:hover {
     color: var(--accent);
 }
 
+/* Project titles link to the repo but look like plain text until hovered */
+.title-link {
+    text-underline-offset: 3px;
+}
+
+.title-link:hover,
+.title-link:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
 /* "Tech: ..." line on project cards */
 .tech-line {
     font-family: var(--font-mono);
