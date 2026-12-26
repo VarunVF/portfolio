@@ -225,9 +225,21 @@ html {
     transition: border-color 0.2s ease;
 }
 
-/* Only cards that are links react to hover */
-a.glass-card:hover {
+/* Whole card is clickable: the title link stretches over it (see .title-link::after).
+   Only cards with a link react to hover. */
+.card-link {
+    position: relative;
+}
+
+.card-link:hover,
+.card-link:focus-within {
     border-color: var(--accent);
+}
+
+/* Other links in the card sit above the stretched title link so they stay clickable */
+.card-link a:not(.title-link) {
+    position: relative;
+    z-index: 1;
 }
 
 /* Screenshot frame; hero shots also have a caption under them */
@@ -250,15 +262,26 @@ a.glass-card:hover {
     color: var(--accent);
 }
 
-/* Project titles link to the repo but look like plain text until hovered */
+/* Card titles look like plain text until the card is hovered or focused */
 .title-link {
     text-underline-offset: 3px;
 }
 
-.title-link:hover,
+.title-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.card-link:hover .title-link,
 .title-link:focus-visible {
     text-decoration: underline;
     text-decoration-color: var(--accent);
+}
+
+/* The card border shows focus instead */
+.title-link:focus-visible {
+    outline: none;
 }
 
 /* "Tech: ..." line on project cards */

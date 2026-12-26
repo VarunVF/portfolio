@@ -115,7 +115,7 @@
           <h2 id="projects-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Projects</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projects-grid">
-          <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col">
+          <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col card-link">
             <figure class="shot">
               <img src="assets/projects/kernel.png" alt="Screenshot of the x86-64 kernel shell"
                 class="project-thumb project-thumb-wide" />
@@ -133,7 +133,7 @@
                 class="inline-link">GitHub</a>
             </div>
           </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col">
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
             <figure class="shot">
               <img src="assets/projects/brush-converter.png" alt="Screenshot of Brush Converter Tool"
                 class="project-thumb" />
@@ -155,7 +155,7 @@
                 class="inline-link">Download for Windows</a>
             </div>
           </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col">
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
             <figure class="shot">
               <img src="assets/projects/mathfp.svg" alt="Screenshot of MathFP" class="project-thumb" />
             </figure>
@@ -172,7 +172,7 @@
                 class="inline-link">GitHub</a>
             </div>
           </div>
-          <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col">
+          <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col card-link">
             <figure class="shot">
               <video class="project-thumb project-thumb-wide game-thumb" autoplay muted loop playsinline
                 preload="metadata" poster="assets/projects/glgame2d-poster.jpg" width="960" height="720"
@@ -241,23 +241,23 @@
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
           <h2 id="games-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Games</h2>
         </div>
-        <a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank" rel="noopener noreferrer"
-          class="glass-card rounded-xl game-feature">
+        <div class="glass-card rounded-xl game-feature card-link">
           <img src="assets/make-jelly.jpg" alt="Cutting a custard pudding jelly in Make Jelly, with more jellies on the wall behind" width="1280" height="720" />
           <div class="p-6 flex flex-col gap-3">
-            <h3 class="primary-text-col font-bold text-lg">Make Jelly</h3>
+            <h3 class="primary-text-col font-bold text-lg"><a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank" rel="noopener noreferrer"
+              class="title-link">Make Jelly</a></h3>
             <p class="accent-col">Overall Champion, NUS CFG x Garena Ultimate Hackathon 2026</p>
             <p class="desc-text">
               A Roblox incremental tycoon game, made in a team of 3. I worked on the game concept and playtesting.
             </p>
             <div><span class="inline-link">Play on Roblox</span></div>
           </div>
-        </a>
-        <a href="https://varunvf.itch.io/ashbang" target="_blank" rel="noopener noreferrer"
-          class="glass-card rounded-xl game-feature">
+        </div>
+        <div class="glass-card rounded-xl game-feature card-link">
           <img src="assets/ashbang.jpg" alt="Two fire-keepers outside a dark castle in Ashbang" width="1280" height="720" />
           <div class="p-6 flex flex-col gap-3">
-            <h3 class="primary-text-col font-bold text-lg">Ashbang</h3>
+            <h3 class="primary-text-col font-bold text-lg"><a href="https://varunvf.itch.io/ashbang" target="_blank" rel="noopener noreferrer"
+              class="title-link">Ashbang</a></h3>
             <p class="accent-col">7th of 21 at NUSGDG Gamecraft 2026</p>
             <p class="desc-text">
               A dark 2D platformer where your flashbangs light the room and reveal hidden steps. Made in Godot in a team of
@@ -266,11 +266,11 @@
             </p>
             <div><span class="inline-link">Play in browser</span></div>
           </div>
-        </a>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <a href="https://varunvf.itch.io/samsara-tiles" target="_blank"
-            class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between">
-            <h3 class="primary-text-col font-bold">Samsara Tiles</h3>
+          <div class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between card-link">
+            <h3 class="primary-text-col font-bold"><a href="https://varunvf.itch.io/samsara-tiles" target="_blank" rel="noopener noreferrer"
+              class="title-link">Samsara Tiles</a></h3>
             <p class="desc-text">
               A 2D platformer where something changes on each loop of the level. Made in 3 days for GMTK Game Jam 2025
               with mineralwater07 (map design). Written in C++ with a small framework I made on top of SDL2, plus its own
@@ -280,10 +280,10 @@
               <img src="assets/samsara-tiles.png" alt="Image for Samsara Tiles" class="game-preview" width="315"
                 height="250" />
             </div>
-          </a>
-          <a href="https://varunvf.itch.io/maze-runner" target="_blank"
-            class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between">
-            <h3 class="primary-text-col font-bold">Maze Runner</h3>
+          </div>
+          <div class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between card-link">
+            <h3 class="primary-text-col font-bold"><a href="https://varunvf.itch.io/maze-runner" target="_blank" rel="noopener noreferrer"
+              class="title-link">Maze Runner</a></h3>
             <p class="desc-text">
               A timed 3D maze: collect every item before the clock runs out. Written from scratch in C++ and OpenGL, on a
               3D extension of my glgame2d framework.
@@ -292,10 +292,10 @@
               <img src="assets/maze-runner.png" alt="Inside the maze in Maze Runner, with an item to collect" class="game-preview" width="800"
                 height="600" />
             </div>
-          </a>
-          <a href="https://varunvf.itch.io/graph-it" target="_blank"
-            class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between">
-            <h3 class="primary-text-col font-bold">Graph It!</h3>
+          </div>
+          <div class="glass-card rounded-xl p-6 flex flex-col gap-y-4 justify-between card-link">
+            <h3 class="primary-text-col font-bold"><a href="https://varunvf.itch.io/graph-it" target="_blank" rel="noopener noreferrer"
+              class="title-link">Graph It!</a></h3>
             <p class="desc-text">
               Function graphing game: pick the function(s) whose graph fits the given points. Made in 3 days for Mini Jam
               #183 (Calculations). Written in Python using pygame-ce.
@@ -303,7 +303,7 @@
             <div class="flex justify-center">
               <img src="assets/graph-it.png" alt="Image for Graph It!" class="game-preview" width="315" height="250" />
             </div>
-          </a>
+          </div>
         </div>
         <p class="mt-8"><a href="https://varunvf.itch.io/" target="_blank" rel="noopener noreferrer" class="inline-link">View my itch.io profile</a></p>
       </div>
