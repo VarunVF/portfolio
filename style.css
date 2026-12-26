@@ -307,6 +307,20 @@ html {
     }
 }
 
+/* Small game card screenshots: same box for all, so they line up whatever the image size */
+.game-preview {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 8px;
+}
+
+/* Crop the window title bar off instead of the game */
+.game-preview-crop-top {
+    object-position: bottom;
+}
+
 /* Pixel-art gameplay clip: keep pixels crisp, frame the ground rather than the sky */
 .game-thumb {
     image-rendering: pixelated;
