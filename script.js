@@ -36,3 +36,22 @@ document.getElementById('link-email').addEventListener('click', () => {
         }, 2000);
     });
 });
+
+
+// glgame2d clip: play on its own only when the visitor hasn't asked for reduced motion.
+// Otherwise show the poster with controls so they can play it themselves.
+const clip = document.getElementById('glgame2d-clip');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function applyMotionPreference() {
+    if (reduceMotion.matches) {
+        clip.pause();
+        clip.controls = true;
+    } else {
+        clip.controls = false;
+        clip.play().catch(() => {});
+    }
+}
+
+applyMotionPreference();
+reduceMotion.addEventListener('change', applyMotionPreference);

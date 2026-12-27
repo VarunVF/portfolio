@@ -9,6 +9,26 @@ html {
     height: 100%;
 }
 
+/* Visible keyboard focus for every link and button */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* No smooth scrolling or autoplay-style motion for people who ask for less motion
+   (script.js only starts the glgame2d clip when motion is allowed) */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
 body {
     height: 100%;
     margin: 0;
@@ -231,9 +251,21 @@ html {
     position: relative;
 }
 
-.card-link:hover,
-.card-link:focus-within {
+.card-link:hover {
     border-color: var(--accent);
+}
+
+/* Keyboard focus on the title link outlines the whole card, since the whole card is the link */
+.card-link:has(.title-link:focus-visible) {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* With reduced motion the glgame2d clip shows its controls instead of playing; keep them clickable */
+.card-link video[controls] {
+    position: relative;
+    z-index: 1;
 }
 
 /* Other links in the card sit above the stretched title link so they stay clickable */
@@ -279,7 +311,7 @@ html {
     text-decoration-color: var(--accent);
 }
 
-/* The card border shows focus instead */
+/* The card outline shows focus instead */
 .title-link:focus-visible {
     outline: none;
 }
