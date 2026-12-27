@@ -73,7 +73,6 @@
         <a href="#about">About me</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
-        <a href="#games">Games</a>
         <a href="#skills">Skills</a>
         <a href="#blog">Articles</a>
         <a href="#contact">Contact</a>
@@ -82,7 +81,7 @@
       <button type="button" class="scroll-right" tabindex="-1" aria-hidden="true" hidden><svg width="9" height="12" viewBox="0 0 9 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 1l5 5-5 5" /></svg></button>
     </nav><!-- ABOUT / INTRO -->
     <section id="about">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-6xl mx-auto measure">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
           <h2 id="about-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">About Me</h2>
         </div>
@@ -112,13 +111,13 @@
     <section id="projects">
       <div class="max-w-6xl mx-auto">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="projects-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Projects</h2>
+          <h2 id="projects-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Projects and games</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projects-grid">
-          <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col card-link">
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
             <figure class="shot">
               <img src="assets/projects/kernel.png" alt="Screenshot of the x86-64 kernel shell"
-                class="project-thumb project-thumb-wide" />
+                class="project-thumb" />
             </figure>
             <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://github.com/VarunVF/x64-kernel" target="_blank"
                 rel="noopener noreferrer" class="title-link">x86-64 Kernel</a></h3>
@@ -172,9 +171,9 @@
                 class="inline-link">GitHub</a>
             </div>
           </div>
-          <div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col card-link">
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
             <figure class="shot">
-              <video class="project-thumb project-thumb-wide game-thumb" autoplay muted loop playsinline
+              <video class="project-thumb game-thumb" autoplay muted loop playsinline
                 preload="metadata" poster="assets/projects/glgame2d-poster.jpg" width="960" height="720"
                 aria-label="A character jumping across a tile-based level in the glgame2d demo">
                 <source src="assets/projects/glgame2d.webm" type="video/webm" />
@@ -193,8 +192,88 @@
                 class="inline-link">GitHub</a>
             </div>
           </div>
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
+            <figure class="shot">
+              <img src="assets/make-jelly.jpg" alt="Cutting a custard pudding jelly in Make Jelly, with more jellies on the wall behind" class="project-thumb" width="1280" height="720" />
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank"
+                rel="noopener noreferrer" class="title-link">Make Jelly</a></h3>
+            <p class="accent-col mb-2">Overall Champion, NUS CFG x Garena Ultimate Hackathon 2026</p>
+            <p class="desc-text mb-4 flex-1">
+              A Roblox incremental tycoon game: slice and sell jellies, then buy upgrades and auto slicers to find rarer
+              ones. Made in a team of 3 over about 2 months. My playtesting led to adding background music, and I pushed
+              for a tutorial.
+            </p>
+            <p class="tech-line mb-3"><span class="desc-text">Role:</span> Ideation, playtesting</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
+              <a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank" rel="noopener noreferrer" class="inline-link">Play on Roblox</a>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
+            <figure class="shot">
+              <img src="assets/ashbang.jpg" alt="Two fire-keepers outside a dark castle in Ashbang" class="project-thumb" width="1280" height="720" />
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://varunvf.itch.io/ashbang" target="_blank"
+                rel="noopener noreferrer" class="title-link">Ashbang</a></h3>
+            <p class="accent-col mb-2">7th of 21 at NUSGDG Gamecraft 2026</p>
+            <p class="desc-text mb-4 flex-1">
+              A dark 2D platformer where flashbangs light the room and reveal hidden steps, made in a team of 3 in one week
+              for the theme "bang!". I reworked the awkward mid-air pogo attack into one key press and cut Level 1's
+              restart time from about 4 seconds to almost instant. I also worked on art direction and pixel art, and built
+              the first version of Level 2.
+            </p>
+            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> Godot</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
+              <a href="https://varunvf.itch.io/ashbang" target="_blank" rel="noopener noreferrer" class="inline-link">Play in browser</a>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
+            <figure class="shot">
+              <img src="assets/samsara-tiles.png" alt="A level in Samsara Tiles, with the player's hearts in the corner" class="project-thumb thumb-top" width="315" height="250" />
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://varunvf.itch.io/samsara-tiles" target="_blank"
+                rel="noopener noreferrer" class="title-link">Samsara Tiles</a></h3>
+            <p class="desc-text mb-4 flex-1">
+              A 2D platformer where something changes on each loop of the level. Made in 3 days for GMTK Game Jam 2025 with
+              mineralwater07 (map design), on a small framework I made on top of SDL2, plus its own tile-based level editor.
+            </p>
+            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> C++, SDL2</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
+              <a href="https://varunvf.itch.io/samsara-tiles" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
+            <figure class="shot">
+              <img src="assets/maze-runner-wide.jpg" alt="Inside the maze in Maze Runner, with an item to collect" class="project-thumb" width="800" height="450" />
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://varunvf.itch.io/maze-runner" target="_blank"
+                rel="noopener noreferrer" class="title-link">Maze Runner</a></h3>
+            <p class="desc-text mb-4 flex-1">
+              A timed 3D maze: collect every item before the clock runs out. Built from scratch on a 3D extension of my
+              glgame2d framework.
+            </p>
+            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> C++, OpenGL</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
+              <a href="https://varunvf.itch.io/maze-runner" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
+            <figure class="shot">
+              <img src="assets/graph-it.png" alt="A Graph It! puzzle: points to fit and a choice of functions" class="project-thumb thumb-bottom" width="315" height="250" />
+            </figure>
+            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://varunvf.itch.io/graph-it" target="_blank"
+                rel="noopener noreferrer" class="title-link">Graph It!</a></h3>
+            <p class="desc-text mb-4 flex-1">
+              Function graphing game: pick the function(s) whose graph fits the given points. Made in 3 days for Mini Jam #183
+              (Calculations).
+            </p>
+            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> Python, pygame-ce</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
+              <a href="https://varunvf.itch.io/graph-it" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a>
+            </div>
+          </div>
         </div>
-        <p class="desc-text mt-8">
+        <p class="desc-text measure-text mt-8">
           Also built: a <a href="https://github.com/VarunVF/chip8" target="_blank" rel="noopener noreferrer"
             class="inline-link">CHIP-8 emulator</a> in C, a <a href="https://github.com/VarunVF/RayTracing" target="_blank"
             rel="noopener noreferrer" class="inline-link">multithreaded ray tracer</a> in C++, <a
@@ -204,10 +283,12 @@
             class="inline-link">Earshot</a>, an offline Android music player for practising along to songs, built with
           Claude Code.
         </p>
+        <p class="mt-8"><a href="https://varunvf.itch.io/" target="_blank" rel="noopener noreferrer"
+            class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">View my itch.io profile</a></p>
       </div>
     </section><!-- EXPERIENCE -->
     <section id="experience">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-6xl mx-auto measure">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
           <h2 class="primary-text-col font-bold text-2xl sm:text-3xl">Experience</h2>
         </div>
@@ -235,85 +316,9 @@
           </ul>
         </div>
       </div>
-    </section><!-- GAMES -->
-    <section id="games">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="games-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Games</h2>
-        </div>
-        <div class="glass-card rounded-xl game-feature card-link">
-          <img src="assets/make-jelly.jpg" alt="Cutting a custard pudding jelly in Make Jelly, with more jellies on the wall behind" width="1280" height="720" />
-          <div class="p-6 flex flex-col gap-3">
-            <h3 class="primary-text-col font-bold text-lg"><a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank" rel="noopener noreferrer"
-              class="title-link">Make Jelly</a></h3>
-            <p class="accent-col">Overall Champion, NUS CFG x Garena Ultimate Hackathon 2026</p>
-            <p class="desc-text">
-              A Roblox incremental tycoon game, made in a team of 3. I worked on the game concept and playtesting.
-            </p>
-            <div><span class="inline-link">Play on Roblox</span></div>
-          </div>
-        </div>
-        <div class="glass-card rounded-xl game-feature card-link">
-          <img src="assets/ashbang.jpg" alt="Two fire-keepers outside a dark castle in Ashbang" width="1280" height="720" />
-          <div class="p-6 flex flex-col gap-3">
-            <h3 class="primary-text-col font-bold text-lg"><a href="https://varunvf.itch.io/ashbang" target="_blank" rel="noopener noreferrer"
-              class="title-link">Ashbang</a></h3>
-            <p class="accent-col">7th of 21 at NUSGDG Gamecraft 2026</p>
-            <p class="desc-text">
-              A dark 2D platformer where your flashbangs light the room and reveal hidden steps. Made in Godot in a team of
-              3. I built the first version of Level 2, improved the controls, sketched designs and hand-drew some of the
-              pixel art.
-            </p>
-            <div><span class="inline-link">Play in browser</span></div>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="glass-card rounded-xl p-6 flex flex-col gap-y-4 card-link">
-            <h3 class="primary-text-col font-bold"><a href="https://varunvf.itch.io/samsara-tiles" target="_blank" rel="noopener noreferrer"
-              class="title-link">Samsara Tiles</a></h3>
-            <p class="desc-text flex-1">
-              A 2D platformer where something changes on each loop of the level. Made in 3 days for GMTK Game Jam 2025
-              with mineralwater07 (map design). Written in C++ with a small framework I made on top of SDL2, plus its own
-              tile-based level editor.
-            </p>
-            <div class="flex justify-center">
-              <img src="assets/samsara-tiles.png" alt="Image for Samsara Tiles" class="game-preview" width="315"
-                height="250" />
-            </div>
-            <div><span class="inline-link">Download on itch.io</span></div>
-          </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col gap-y-4 card-link">
-            <h3 class="primary-text-col font-bold"><a href="https://varunvf.itch.io/maze-runner" target="_blank" rel="noopener noreferrer"
-              class="title-link">Maze Runner</a></h3>
-            <p class="desc-text flex-1">
-              A timed 3D maze: collect every item before the clock runs out. Written from scratch in C++ and OpenGL, on a
-              3D extension of my glgame2d framework.
-            </p>
-            <div class="flex justify-center">
-              <img src="assets/maze-runner.png" alt="Inside the maze in Maze Runner, with an item to collect" class="game-preview" width="800"
-                height="600" />
-            </div>
-            <div><span class="inline-link">Download on itch.io</span></div>
-          </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col gap-y-4 card-link">
-            <h3 class="primary-text-col font-bold"><a href="https://varunvf.itch.io/graph-it" target="_blank" rel="noopener noreferrer"
-              class="title-link">Graph It!</a></h3>
-            <p class="desc-text flex-1">
-              Function graphing game: pick the function(s) whose graph fits the given points. Made in 3 days for Mini Jam
-              #183 (Calculations). Written in Python using pygame-ce.
-            </p>
-            <div class="flex justify-center">
-              <img src="assets/graph-it.png" alt="Image for Graph It!" class="game-preview game-preview-crop-top" width="315" height="250" />
-            </div>
-            <div><span class="inline-link">Download on itch.io</span></div>
-          </div>
-        </div>
-        <p class="mt-8"><a href="https://varunvf.itch.io/" target="_blank" rel="noopener noreferrer"
-            class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">View my itch.io profile</a></p>
-      </div>
     </section><!-- SKILLS -->
     <section id="skills">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-6xl mx-auto measure">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
           <h2 id="skills-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Skills</h2>
         </div>
@@ -334,7 +339,7 @@
       </div>
     </section><!-- BLOG -->
     <section id="blog">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-6xl mx-auto measure">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
           <h2 id="blog-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Latest Articles
           </h2>
@@ -367,7 +372,7 @@
       </div>
     </section><!-- FOOTER / CONTACT -->
     <footer id="contact" class="bottom-bar">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-6xl mx-auto measure">
         <h2 class="primary-text-col font-bold text-2xl sm:text-3xl mb-4">Contact</h2>
         <p class="desc-text mb-5">Looking for a summer 2027 software engineering internship, especially in systems, embedded or games. Email is the best way to reach me.</p>
         <p class="text-lg mb-5">
