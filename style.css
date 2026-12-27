@@ -34,9 +34,6 @@ body {
     margin: 0;
     box-sizing: border-box;
     background-color: var(--bg-primary);
-    background-image: linear-gradient(var(--surface), var(--bg-primary));
-    background-repeat: no-repeat;
-    background-size: 100% 600px;
 }
 
 /* Same palette as the blog (varunvf.github.io, src/styles/global.css) */
@@ -49,6 +46,10 @@ body {
     --accent-mid: #22327a;
     --accent-dark: #0a0d3d;
     --line: rgba(146, 165, 250, 0.2);
+
+    /* The x86-64 kernel's framebuffer colours, taken from its screenshot. Used only by the hero. */
+    --kernel-blue: #000077;
+    --kernel-white: #ffffff;
 }
 
 .primary-text-col {
@@ -274,9 +275,8 @@ html {
     z-index: 1;
 }
 
-/* Screenshot frame; hero shots also have a caption under them */
-.shot,
-.hero-shots figure {
+/* Screenshot frame */
+.shot {
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 8px;
@@ -285,13 +285,6 @@ html {
 
 .shot {
     margin-bottom: 1rem;
-}
-
-.shot figcaption,
-.hero-shots figcaption {
-    padding: 0.375rem 0.75rem;
-    font-size: 0.8125rem;
-    color: var(--accent);
 }
 
 /* Card titles look like plain text until the card is hovered or focused */
@@ -319,7 +312,7 @@ html {
 /* "Tech: ..." line on project cards */
 .tech-line {
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--accent);
 }
 
@@ -384,6 +377,29 @@ html {
     text-decoration-color: var(--accent);
 }
 
+/* Type scale: 14 / 16 / 18 / 21 / 24 / 36 / 48 / 72px */
+.section-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+@media (min-width: 40rem) {
+    .section-heading {
+        font-size: 2.25rem;
+    }
+}
+
+.card-title {
+    font-size: 1.3125rem;
+    line-height: 1.3;
+}
+
+.job-title {
+    font-size: 1.125rem;
+}
+
 /* About */
 .about-text {
     font-size: 1.125rem;
@@ -446,19 +462,6 @@ section {
     }
 }
 
-/* Hero tagline */
-.hero-tagline {
-    color: var(--accent);
-    font-size: 1.125rem;
-    line-height: 1.5;
-}
-
-@media (min-width: 40rem) {
-    .hero-tagline {
-        font-size: 1.375rem;
-    }
-}
-
 /* Experience */
 .job + .job {
     margin-top: 2.5rem;
@@ -480,37 +483,99 @@ section {
     margin-top: 0.375rem;
 }
 
-/* Hero */
+/* Hero: a band in the kernel's framebuffer blue. The kernel screenshot has the same background,
+   so its shell output looks printed straight onto the band. Shown at its real pixel size, never
+   scaled, so the bitmap font stays sharp; the band crops it like a real screen would. */
 #hero {
-    padding-top: 3rem;
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 1.5rem 0;
+    background: var(--kernel-blue);
+    border-top: 1px solid var(--line);
 }
 
-.hero-grid {
-    display: grid;
-    gap: 3rem;
-    align-items: center;
+.hero-name {
+    color: var(--kernel-white);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
 }
 
-.hero-shots {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+.hero-tagline {
+    margin-top: 1rem;
+    color: var(--accent);
+    font-size: 1.3125rem;
+    line-height: 1.4;
 }
 
-.hero-shots figure:first-child {
-    grid-column: 1 / -1;
+.hero-meta {
+    margin-top: 1.25rem;
+    color: var(--text-secondary);
 }
 
-.hero-shots img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    object-position: top;
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
 }
 
+/* Phones and tablets: the shell sits under the text and bleeds to the screen edges */
+.hero-shell {
+    height: 15rem;
+    margin: 2.5rem -1.5rem 0;
+    overflow: hidden;
+}
+
+.hero-shell img {
+    max-width: none;
+    width: 1340px;
+    height: 754px;
+    image-rendering: pixelated;
+    /* The band's blue shows through: the background still matches exactly, and the shell
+       text dims a little so the name reads first */
+    opacity: 0.6;
+}
+
+/* Phones: half size (an exact 2:1, so the pixels stay crisp on high-density screens) to fit whole lines */
+@media (max-width: 39.99rem) {
+    .hero-shell img {
+        width: 670px;
+        height: 377px;
+    }
+}
+
+@media (min-width: 40rem) {
+    .hero-name {
+        font-size: 4.5rem;
+    }
+
+    .hero-tagline {
+        font-size: 1.5rem;
+    }
+}
+
+/* Wide screens: the shell fills the band to the right of the text and runs off the edge */
 @media (min-width: 64rem) {
-    .hero-grid {
-        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    #hero {
+        padding: 5rem 1.5rem;
+    }
+
+    .hero-text {
+        max-width: 30rem;
+    }
+
+    .hero-shell {
+        position: absolute;
+        top: 3rem;
+        bottom: 0;
+        /* Text column's left edge (same as every section) plus the text width and a gap */
+        /* Rounded to a whole pixel: a half-pixel offset would blur the bitmap font */
+        left: round(down, 1.5rem + max(0px, (100% - 3rem - 72rem) / 2) + 33rem, 1px);
+        right: 0;
+        height: auto;
+        margin: 0;
     }
 }
 

@@ -42,30 +42,22 @@
       </nav>
     </header><!-- HERO -->
     <section id="hero">
-      <div class="hero-grid max-w-6xl mx-auto">
-        <div>
-          <h1 class="primary-text-col font-bold text-4xl sm:text-5xl md:text-6xl leading-tight mb-4">Varun Ravi</h1>
-          <p class="hero-tagline mb-3">I build kernels, languages and game engines</p>
-          <p class="desc-text mb-10">
-            Year 1 Computer Science @ NUS<br />Available for internships, May to July 2027
-          </p>
-          <div class="flex flex-wrap gap-4">
-            <a href="#projects" class="btn px-6 py-3 rounded-lg text-sm font-bold">View Projects</a>
+      <div class="max-w-6xl mx-auto">
+        <div class="hero-text">
+          <h1 class="hero-name">Varun Ravi</h1>
+          <p class="hero-tagline">I build kernels, languages and game engines</p>
+          <p class="hero-meta">Year 1 Computer Science at NUS<br />Available for internships, May to July 2027</p>
+          <div class="hero-actions">
+            <a href="varun-ravi-resume.pdf" target="_blank" rel="noopener noreferrer"
+              class="btn px-6 py-3 rounded-lg text-sm font-bold">Resume</a>
             <a href="https://github.com/VarunVF" target="_blank" rel="noopener noreferrer"
               class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">GitHub</a>
-            <a href="varun-ravi-resume.pdf" target="_blank" rel="noopener noreferrer"
-              class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">Resume</a>
-            
           </div>
         </div>
-        <div class="hero-shots font-mono">
-          <figure><img src="assets/projects/kernel.png" alt="The shell of my x86-64 kernel" width="1340" height="754" />
-            <figcaption>kernel</figcaption></figure>
-          <figure><img src="assets/projects/mathfp.svg" alt="MathFP code and its LaTeX output" width="640" height="360" />
-            <figcaption>language</figcaption></figure>
-          <figure><img src="assets/maze-runner-wide.jpg" alt="Maze Runner, built on a 3D extension of my glgame2d engine" width="800" height="450" />
-            <figcaption>engine</figcaption></figure>
-        </div>
+      </div>
+      <div class="hero-shell">
+        <img src="assets/projects/kernel.png" width="1340" height="754"
+          alt="Output from my x86-64 kernel's shell: its command list, process list, timer ticks and heap nodes" />
       </div>
     </section>
     <nav class="section-links" aria-label="On this page">
@@ -83,7 +75,7 @@
     <section id="about">
       <div class="max-w-6xl mx-auto measure">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="about-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">About Me</h2>
+          <h2 id="about-heading-text" class="primary-text-col section-heading">About me</h2>
         </div>
         <div class="about-text">
           <p>
@@ -111,7 +103,7 @@
     <section id="projects">
       <div class="max-w-6xl mx-auto">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="projects-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Projects and games</h2>
+          <h2 id="projects-heading-text" class="primary-text-col section-heading">Projects and games</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projects-grid">
           <div class="glass-card rounded-xl p-6 flex flex-col card-link">
@@ -119,7 +111,7 @@
               <img src="assets/projects/kernel.png" alt="Screenshot of the x86-64 kernel shell"
                 class="project-thumb" />
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://github.com/VarunVF/x64-kernel" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://github.com/VarunVF/x64-kernel" target="_blank"
                 rel="noopener noreferrer" class="title-link">x86-64 Kernel</a></h3>
             <p class="desc-text mb-4 flex-1">
               A hobby x86-64 kernel in C, booted with Limine. It currently has paging, physical and virtual memory
@@ -137,7 +129,7 @@
               <img src="assets/projects/brush-converter.png" alt="Screenshot of Brush Converter Tool"
                 class="project-thumb" />
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://github.com/VarunVF/brush_converter" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://github.com/VarunVF/brush_converter" target="_blank"
                 rel="noopener noreferrer" class="title-link">Brush Converter</a></h3>
             <p class="desc-text mb-4 flex-1">
               Moves digital art brushes between painting apps. Imports from 5 apps (Procreate, Photoshop, Clip Studio Paint,
@@ -158,7 +150,7 @@
             <figure class="shot">
               <img src="assets/projects/mathfp.svg" alt="Screenshot of MathFP" class="project-thumb" />
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://github.com/VarunVF/mathfp-rs" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://github.com/VarunVF/mathfp-rs" target="_blank"
                 rel="noopener noreferrer" class="title-link">MathFP</a></h3>
             <p class="desc-text mb-4 flex-1">
               A functional scripting language written in Rust, designed to look and feel like math. The lexer and parser
@@ -180,7 +172,7 @@
                 <source src="assets/projects/glgame2d.mp4" type="video/mp4" />
               </video>
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://github.com/VarunVF/glgame2d" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://github.com/VarunVF/glgame2d" target="_blank"
                 rel="noopener noreferrer" class="title-link">glgame2d</a></h3>
             <p class="desc-text mb-4 flex-1">
               A 2D game framework in C++ on OpenGL, with sprite and font rendering, Tiled tilemaps, collision and audio.
@@ -196,7 +188,7 @@
             <figure class="shot">
               <img src="assets/make-jelly.jpg" alt="Cutting a custard pudding jelly in Make Jelly, with more jellies on the wall behind" class="project-thumb" width="1280" height="720" />
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank"
                 rel="noopener noreferrer" class="title-link">Make Jelly</a></h3>
             <p class="accent-col mb-2">Overall Champion, NUS CFG x Garena Ultimate Hackathon 2026</p>
             <p class="desc-text mb-4 flex-1">
@@ -213,7 +205,7 @@
             <figure class="shot">
               <img src="assets/ashbang.jpg" alt="Two fire-keepers outside a dark castle in Ashbang" class="project-thumb" width="1280" height="720" />
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://varunvf.itch.io/ashbang" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://varunvf.itch.io/ashbang" target="_blank"
                 rel="noopener noreferrer" class="title-link">Ashbang</a></h3>
             <p class="accent-col mb-2">7th of 21 at NUSGDG Gamecraft 2026</p>
             <p class="desc-text mb-4 flex-1">
@@ -231,7 +223,7 @@
             <figure class="shot">
               <img src="assets/samsara-tiles.png" alt="A level in Samsara Tiles, with the player's hearts in the corner" class="project-thumb thumb-top" width="315" height="250" />
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://varunvf.itch.io/samsara-tiles" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://varunvf.itch.io/samsara-tiles" target="_blank"
                 rel="noopener noreferrer" class="title-link">Samsara Tiles</a></h3>
             <p class="desc-text mb-4 flex-1">
               A 2D platformer where something changes on each loop of the level. Made in 3 days for GMTK Game Jam 2025 with
@@ -246,7 +238,7 @@
             <figure class="shot">
               <img src="assets/maze-runner-wide.jpg" alt="Inside the maze in Maze Runner, with an item to collect" class="project-thumb" width="800" height="450" />
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://varunvf.itch.io/maze-runner" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://varunvf.itch.io/maze-runner" target="_blank"
                 rel="noopener noreferrer" class="title-link">Maze Runner</a></h3>
             <p class="desc-text mb-4 flex-1">
               A timed 3D maze: collect every item before the clock runs out. Built from scratch on a 3D extension of my
@@ -261,7 +253,7 @@
             <figure class="shot">
               <img src="assets/graph-it.png" alt="A Graph It! puzzle: points to fit and a choice of functions" class="project-thumb thumb-bottom" width="315" height="250" />
             </figure>
-            <h3 class="primary-text-col font-bold text-lg mb-2"><a href="https://varunvf.itch.io/graph-it" target="_blank"
+            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://varunvf.itch.io/graph-it" target="_blank"
                 rel="noopener noreferrer" class="title-link">Graph It!</a></h3>
             <p class="desc-text mb-4 flex-1">
               Function graphing game: pick the function(s) whose graph fits the given points. Made in 3 days for Mini Jam #183
@@ -290,11 +282,11 @@
     <section id="experience">
       <div class="max-w-6xl mx-auto measure">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 class="primary-text-col font-bold text-2xl sm:text-3xl">Experience</h2>
+          <h2 class="primary-text-col section-heading">Experience</h2>
         </div>
         <div class="job">
           <div class="job-head">
-            <h3 class="primary-text-col font-bold">Project Team Lead</h3>
+            <h3 class="primary-text-col font-bold job-title">Project Team Lead</h3>
             <span class="desc-text">Dec 2024 – Mar 2026</span>
           </div>
           <p class="accent-col mb-3">Singapore Army, 6AMB Innovation Project Team</p>
@@ -307,7 +299,7 @@
         </div>
         <div class="job">
           <div class="job-head">
-            <h3 class="primary-text-col font-bold">Intern</h3>
+            <h3 class="primary-text-col font-bold job-title">Intern</h3>
             <span class="desc-text">Dec 2023</span>
           </div>
           <p class="accent-col mb-3">Rohde &amp; Schwarz</p>
@@ -320,7 +312,7 @@
     <section id="skills">
       <div class="max-w-6xl mx-auto measure">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="skills-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Skills</h2>
+          <h2 id="skills-heading-text" class="primary-text-col section-heading">Skills</h2>
         </div>
         <dl class="skill-list">
           <div class="skill-row">
@@ -341,7 +333,7 @@
     <section id="blog">
       <div class="max-w-6xl mx-auto measure">
         <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="blog-heading-text" class="primary-text-col font-bold text-2xl sm:text-3xl">Latest Articles
+          <h2 id="blog-heading-text" class="primary-text-col section-heading">Latest articles
           </h2>
         </div>
         <ul class="article-list">
@@ -353,17 +345,17 @@
             </div>
           </li>
           <li>
+            <time datetime="2026-05-24" class="desc-text">May 24, 2026</time>
+            <div>
+              <a href="https://varunvf.github.io/blog/std-expected-cpp/" class="inline-link">Expect the Unexpected in C++</a>
+              <p class="desc-text">Write more robust code with C++23's std::expected.</p>
+            </div>
+          </li>
+          <li>
             <time datetime="2026-05-14" class="desc-text">May 14, 2026</time>
             <div>
               <a href="https://varunvf.github.io/blog/is-python-slow/" class="inline-link">Is Python Really That Slow?</a>
               <p class="desc-text">Profiling a slow brush loader, and finding out what was really to blame.</p>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-03-16" class="desc-text">Mar 16, 2026</time>
-            <div>
-              <a href="https://varunvf.github.io/blog/rust-cpp/" class="inline-link">What Rust Taught Me About Writing Better C++</a>
-              <p class="desc-text">Borrowing concepts from Rust like pattern matching, Option, and Result to write better C++ code.</p>
             </div>
           </li>
         </ul>
@@ -373,7 +365,7 @@
     </section><!-- FOOTER / CONTACT -->
     <footer id="contact" class="bottom-bar">
       <div class="max-w-6xl mx-auto measure">
-        <h2 class="primary-text-col font-bold text-2xl sm:text-3xl mb-4">Contact</h2>
+        <h2 class="primary-text-col section-heading mb-4">Contact</h2>
         <p class="desc-text mb-5">Looking for a summer 2027 software engineering internship, especially in systems, embedded or games. Email is the best way to reach me.</p>
         <p class="text-lg mb-5">
           <a id="link-email" href="mailto:iyervarunravi@gmail.com" class="inline-link"><span
@@ -387,7 +379,7 @@
           <a href="varun-ravi-resume.pdf" target="_blank" rel="noopener noreferrer"
             class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">Resume</a>
         </div>
-        <p class="desc-text text-xs">
+        <p class="desc-text text-sm">
           © 2026 Varun Ravi ·
           <a href="https://github.com/VarunVF/portfolio" target="_blank" rel="noopener noreferrer"
             class="hover:text-[var(--accent)] transition-colors">Site source</a>
