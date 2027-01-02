@@ -47,8 +47,8 @@
           <h1 class="hero-name">Varun Ravi</h1>
           <p class="hero-tagline">I wrote a small x86-64 kernel, a math language, and a tool that moves brushes between painting
             apps.</p>
-          <p class="hero-story">The last one exists because I draw too, and wanted to keep my brushes when I switched
-            software. It's the one people use most.</p>
+          <p class="hero-story">The last one started when I wanted to paint with Photoshop brushes in Medibang, which
+            can't open them. It's the one people use most.</p>
           <p class="hero-meta">Year 1 Computer Science at NUS<br />Available for internships, May to July 2027</p>
           <div class="hero-actions">
             <a href="varun-ravi-resume.pdf" target="_blank" rel="noopener noreferrer"
@@ -83,7 +83,11 @@
         <div class="prose">
           <p class="lede">Painting apps don't read each other's brushes. This one translates between them, and it's been
             downloaded over 250 times.</p>
-          <p>Most of the work was finding out what a brush file actually is. Every app has a different answer:</p>
+          <p>I wanted to use Marc Brunet's Photoshop brushes, but I mostly painted in Medibang, which couldn't open them. An
+            online converter got me the brush images, and then I wondered if I could get them out of an app's files myself. My
+            first script turned Medibang brushes into a PNG of the brush tip and a JSON file of its settings. Every conversion
+            still goes through that JSON and PNG.</p>
+          <p>Each new app meant working out what its brush files actually are:</p>
         </div>
         <table class="formats">
           <thead>
@@ -153,6 +157,8 @@
         <div class="prose">
           <p class="lede">It boots, sets up its own memory and interrupts, switches between tasks, and drops you into a small
             shell. The blue screen at the top of this page is its real boot log.</p>
+          <p>I'd watched plenty of videos about operating systems. They gave me the big picture, but I wanted to understand it in
+            more depth, and to try something I thought would be very hard.</p>
           <p>It's written in C with some assembly, and starts from the Limine bootloader's C template. In the shell,
             <code>ps</code>, <code>heap</code> and <code>vmm</code> print what the kernel is tracking, and <code>panic</code>
             crashes it on purpose so I can test the stack trace.</p>
@@ -163,7 +169,10 @@
         </figure>
         <div class="pair">
           <div>
-            <h3>Two bugs I shipped</h3>
+            <h3>Three bugs</h3>
+            <p>To test multitasking, I made two tasks that took turns printing. At some point both wrote to the serial port at the
+              same time, and that crashed the whole emulator. The fix was to turn interrupts off around each print, so neither
+              task could be stopped halfway. <a href="https://github.com/VarunVF/x64-kernel/commit/0bf258242f49773fa1d11870b543178517645e9c" target="_blank" rel="noopener noreferrer" class="inline-link">See the two tasks</a>.</p>
             <p>My frame allocator returned 0 to mean "out of memory", but 0 is also a real physical address. The first frame is
               now reserved forever, so a good allocation can't look like a failed one. <a href="https://github.com/VarunVF/x64-kernel/commit/b64fd744625d9bb821c4686ba1f72110fa18e407" target="_blank" rel="noopener noreferrer" class="inline-link">See the fix</a>.</p>
             <p><code>vmm_free</code> freed its own record of a memory region, then kept reading it to work out which pages to
@@ -183,6 +192,8 @@
         <h2>MathFP</h2>
         <div class="prose">
           <p class="lede">A small functional language, written in Rust, that tries to read like the math you'd write on paper.</p>
+          <p>When I turn a math idea into code, it usually stops looking like the math. I wanted a language where you can still
+            see the function you started with. I'm not sure it's there yet, but that's the goal.</p>
         </div>
         <div class="pair code-pair">
           <div>
@@ -361,7 +372,8 @@ parenthesised expression, found ';'</code></pre>
           © 2026 Varun Ravi.
           <a href="https://github.com/VarunVF/portfolio" target="_blank" rel="noopener noreferrer"
             class="inline-link">Site source</a>.
-          The headings use the 8x8 bitmap font from my kernel.
+          The headings use my kernel's font, which is
+          <a href="https://github.com/dhepper/font8x8" target="_blank" rel="noopener noreferrer" class="inline-link">font8x8</a> by Daniel Hepper, based on IBM's public domain VGA fonts.
         </p>
       </div>
     </footer>
