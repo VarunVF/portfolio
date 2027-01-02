@@ -253,7 +253,10 @@ html {
 /* Screenshot frame */
 .shot {
     overflow: hidden;
-    border: 1px solid var(--line);
+    /* Drawn over the picture, so the picture keeps the full column width. The glgame2d clip is
+       recorded at 4x for that width (288px), which keeps its pixels even. */
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
     border-radius: 8px;
     background: var(--accent-dark);
 }
@@ -281,12 +284,6 @@ html {
 /* Graph It!: crop the window title bar off instead of the game */
 .thumb-bottom {
     object-position: bottom;
-}
-
-/* Pixel-art gameplay clip: keep pixels crisp, frame the ground rather than the sky */
-.game-thumb {
-    image-rendering: pixelated;
-    object-position: 50% 70%;
 }
 
 /* Buttons */
