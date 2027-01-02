@@ -36,18 +36,19 @@ body {
     background-color: var(--bg-primary);
 }
 
-/* Same palette as the blog (varunvf.github.io, src/styles/global.css) */
+/* The page is the x86-64 kernel's framebuffer blue. --accent and --accent-dark match the blog
+   (varunvf.github.io, src/styles/global.css) so the shared header looks the same on both. */
 :root {
-    --bg-primary: rgb(7, 9, 13);
-    --surface: rgb(15, 18, 25);
+    --bg-primary: #000077;
+    --surface: #00005c;
     --text-primary: rgb(229, 233, 240);
-    --text-secondary: rgb(168, 178, 202);
-    --accent: #92a5fa;
+    --text-secondary: #c4ccf0;
+    --accent: #a9b8ff;
     --accent-mid: #22327a;
     --accent-dark: #0a0d3d;
-    --line: rgba(146, 165, 250, 0.2);
+    --line: rgba(169, 184, 255, 0.3);
 
-    /* The x86-64 kernel's framebuffer colours, taken from its screenshot. Used only by the hero. */
+    /* The kernel's framebuffer colours, taken from its screenshot */
     --kernel-blue: #000077;
     --kernel-white: #ffffff;
 }
@@ -76,6 +77,15 @@ body {
   font-style: normal;
   font-weight: 700;
   src: url('./fonts/jetbrains-mono-v24-latin-700.woff2') format('woff2');
+}
+
+/* The kernel's own 8x8 font (kernel/src/font.c). Keep sizes to multiples of 8px so the pixels stay square. */
+@font-face {
+  font-display: swap;
+  font-family: 'Kernel 8x8';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./fonts/kernel-8x8.woff') format('woff');
 }
 
 /* Atkinson Hyperlegible, same files as the blog */
@@ -239,105 +249,249 @@ html {
     border-top: 1px solid var(--line);
 }
 
-/* Cards */
-.glass-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: border-color 0.2s ease;
+/* Headings */
+h2 {
+    margin-bottom: 1.5rem;
+    color: var(--kernel-white);
+    font-family: 'Kernel 8x8', var(--font-mono);
+    font-size: 24px;
+    line-height: 1.34;
 }
 
-/* Whole card is clickable: the title link stretches over it (see .title-link::after).
-   Only cards with a link react to hover. */
-.card-link {
-    position: relative;
+h3 {
+    color: var(--kernel-white);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
-.card-link:hover {
-    border-color: var(--accent);
+@media (min-width: 40rem) {
+    h2 {
+        font-size: 32px;
+        line-height: 1.25;
+    }
 }
 
-/* Keyboard focus on the title link outlines the whole card, since the whole card is the link */
-.card-link:has(.title-link:focus-visible) {
-    border-color: var(--accent);
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    /* Show == and => as typed, not as one joined glyph */
+    font-variant-ligatures: none;
 }
 
-/* With reduced motion the glgame2d clip shows its controls instead of playing; keep them clickable */
-.card-link video[controls] {
-    position: relative;
-    z-index: 1;
+/* Project write-ups */
+.prose {
+    max-width: 44rem;
 }
 
-/* Other links in the card sit above the stretched title link so they stay clickable */
-.card-link a:not(.title-link) {
-    position: relative;
-    z-index: 1;
+.prose p + p {
+    margin-top: 1rem;
 }
 
-/* Screenshot frame */
-.shot {
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--accent-dark);
+.prose,
+.pair {
+    font-size: 1.0625rem;
 }
 
-.shot {
-    margin-bottom: 1rem;
+.lede {
+    font-size: 1.3125rem;
+    line-height: 1.5;
 }
 
-/* Card titles look like plain text until the card is hovered or focused */
-.title-link {
-    text-underline-offset: 3px;
+.pair {
+    display: grid;
+    gap: 2rem 4rem;
+    margin-top: 2.5rem;
 }
 
-.title-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+.pair p {
+    margin-top: 0.75rem;
+    color: var(--text-secondary);
 }
 
-.card-link:hover .title-link,
-.title-link:focus-visible {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
+.pair code {
+    color: var(--text-primary);
 }
 
-/* The card outline shows focus instead */
-.title-link:focus-visible {
-    outline: none;
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2rem;
 }
 
-/* "Tech: ..." line on project cards */
-.tech-line {
+@media (min-width: 56rem) {
+    .pair {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* What's inside each brush file */
+.formats {
+    width: 100%;
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.formats th,
+.formats td {
+    padding: 0.75rem 1.5rem 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.formats thead th {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.formats tbody th {
+    color: var(--kernel-white);
+    font-weight: 700;
+}
+
+.formats .ext {
+    display: block;
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.formats .yes,
+.formats .no {
+    white-space: nowrap;
+}
+
+.formats .no {
     color: var(--accent);
 }
 
-/* Project screenshots */
-.project-thumb {
+/* Phones: one block per app */
+@media (max-width: 40rem) {
+    .formats thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .formats,
+    .formats tbody {
+        display: block;
+    }
+
+    .formats tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.5rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .formats th,
+    .formats td {
+        padding: 0;
+        border: 0;
+    }
+
+    .formats tbody th,
+    .formats tbody td:nth-child(2) {
+        width: 100%;
+    }
+
+    .formats td[data-label]::before {
+        content: attr(data-label) ": ";
+        color: var(--text-secondary);
+    }
+}
+
+/* The shell screenshot has the page's own blue as its background, so it needs no frame */
+.shell {
+    margin-top: 2rem;
+    overflow-x: auto;
+}
+
+.shell img {
+    width: 1340px;
+    max-width: none;
+    height: auto;
+}
+
+@media (min-width: 64rem) {
+    .shell img {
+        width: 100%;
+    }
+}
+
+pre {
+    padding: 1.25rem;
+    overflow-x: auto;
+    background: var(--surface);
+    line-height: 1.6;
+}
+
+.code-pair > div {
+    min-width: 0;
+}
+
+/* Games */
+.game {
+    display: grid;
+    gap: 1rem 2rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.game p {
+    max-width: 44rem;
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.game .award {
+    margin-top: 0.125rem;
+    color: var(--accent);
+}
+
+.shot > * {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    background: var(--surface);
 }
 
 /* Where to crop screenshots that are not 16:9 */
-.thumb-top {
+.shot .thumb-top {
     object-position: top;
 }
 
 /* Graph It!: crop the window title bar off instead of the game */
-.thumb-bottom {
+.shot .thumb-bottom {
     object-position: bottom;
 }
 
 /* Pixel-art gameplay clip: keep pixels crisp, frame the ground rather than the sky */
-.game-thumb {
+.shot .pixel {
     image-rendering: pixelated;
     object-position: 50% 70%;
+}
+
+@media (min-width: 48rem) {
+    .game {
+        grid-template-columns: 18rem 1fr;
+    }
+}
+
+/* Other things */
+.other {
+    max-width: 48rem;
+}
+
+.other li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
 }
 
 /* Buttons */
@@ -377,36 +531,8 @@ html {
     text-decoration-color: var(--accent);
 }
 
-/* Type scale: 14 / 16 / 18 / 21 / 24 / 36 / 48 / 72px */
-.section-heading {
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-}
-
-@media (min-width: 40rem) {
-    .section-heading {
-        font-size: 2.25rem;
-    }
-}
-
-.card-title {
-    font-size: 1.3125rem;
-    line-height: 1.3;
-}
-
 .job-title {
     font-size: 1.125rem;
-}
-
-/* About */
-.about-text {
-    font-size: 1.125rem;
-}
-
-.about-text p + p {
-    margin-top: 1rem;
 }
 
 /* Articles */
@@ -429,36 +555,19 @@ html {
     }
 }
 
-/* Skills list */
-.skill-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-    padding: 0.875rem 0;
-    border-bottom: 1px solid var(--line);
-}
-
-@media (min-width: 40rem) {
-    .skill-row {
-        grid-template-columns: 12rem 1fr;
-        gap: 1.5rem;
-    }
-}
-
 section {
-    padding: 1.75rem 1.5rem;
+    padding: 2.5rem 1.5rem;
 }
 
 /* Every section shares the same left edge (the 6xl container).
    Text-heavy sections keep their lines readable by capping each child's width instead of re-centring. */
-.measure > *,
-.measure-text {
+.measure > * {
     max-width: 48rem;
 }
 
 @media (min-width: 40rem) {
     section {
-        padding: 3rem 1.5rem;
+        padding: 4rem 1.5rem;
     }
 }
 
@@ -497,17 +606,21 @@ section {
 
 .hero-name {
     color: var(--kernel-white);
-    font-size: 3rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-family: 'Kernel 8x8', var(--font-mono);
+    font-size: 32px;
+    line-height: 1.25;
 }
 
 .hero-tagline {
     margin-top: 1rem;
-    color: var(--accent);
+    color: var(--kernel-white);
     font-size: 1.3125rem;
     line-height: 1.4;
+}
+
+.hero-story {
+    margin-top: 1rem;
+    color: var(--text-secondary);
 }
 
 .hero-meta {
@@ -546,7 +659,7 @@ section {
 
 @media (min-width: 40rem) {
     .hero-name {
-        font-size: 4.5rem;
+        font-size: 48px;
     }
 
     .hero-tagline {

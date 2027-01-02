@@ -4,19 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Varun Ravi - kernels, languages and game engines</title>
+  <title>Varun Ravi - a kernel, a math language and a brush converter</title>
   <meta name="description"
-    content="Varun Ravi, Computer Science student at NUS. I build kernels, languages and game engines: an x86-64 kernel in C, a math language in Rust and a 2D engine in C++.">
+    content="Varun Ravi, first-year Computer Science student at NUS. I wrote a small x86-64 kernel, a math language, and a tool that moves brushes between painting apps.">
   <!-- Link previews (LinkedIn, Discord, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://varunvf.github.io/portfolio/">
   <meta property="og:title" content="Varun Ravi">
   <meta property="og:description"
-    content="Varun Ravi, Computer Science student at NUS. I build kernels, languages and game engines: an x86-64 kernel in C, a math language in Rust and a 2D engine in C++.">
+    content="Varun Ravi, first-year Computer Science student at NUS. I wrote a small x86-64 kernel, a math language, and a tool that moves brushes between painting apps.">
   <meta property="og:image" content="https://varunvf.github.io/portfolio/assets/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Varun Ravi: I build kernels, languages and game engines">
+  <meta property="og:image:alt" content="Varun Ravi: I wrote a small kernel, a math language, and a tool that moves brushes between painting apps">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./icons/code_bracket.svg" type="image/svg+xml">
   <link rel="stylesheet" href="output.css">
@@ -45,13 +45,16 @@
       <div class="max-w-6xl mx-auto">
         <div class="hero-text">
           <h1 class="hero-name">Varun Ravi</h1>
-          <p class="hero-tagline">I build kernels, languages and game engines</p>
+          <p class="hero-tagline">I wrote a small x86-64 kernel, a math language, and a tool that moves brushes between painting
+            apps.</p>
+          <p class="hero-story">The last one exists because I draw too, and wanted to keep my brushes when I switched
+            software. It's the one people use most.</p>
           <p class="hero-meta">Year 1 Computer Science at NUS<br />Available for internships, May to July 2027</p>
           <div class="hero-actions">
             <a href="varun-ravi-resume.pdf" target="_blank" rel="noopener noreferrer"
-              class="btn px-6 py-3 rounded-lg text-sm font-bold">Resume</a>
+              class="btn px-6 py-3 text-sm font-bold">Resume</a>
             <a href="https://github.com/VarunVF" target="_blank" rel="noopener noreferrer"
-              class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">GitHub</a>
+              class="btn transparent-btn px-6 py-3 text-sm font-bold">GitHub</a>
           </div>
         </div>
       </div>
@@ -62,228 +65,227 @@
     </section>
     <nav class="section-links" aria-label="On this page">
       <div class="max-w-6xl mx-auto">
-        <a href="#about">About me</a>
-        <a href="#projects">Projects</a>
+        <a href="#brushes">Brush Converter</a>
+        <a href="#kernel">Kernel</a>
+        <a href="#mathfp">MathFP</a>
+        <a href="#games">Games</a>
+        <a href="#other">Other things</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#blog">Articles</a>
+        <a href="#blog">Writing</a>
         <a href="#contact">Contact</a>
       </div>
       <button type="button" class="scroll-left" tabindex="-1" aria-hidden="true" hidden><svg width="9" height="12" viewBox="0 0 9 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1 2 6l5 5" /></svg></button>
       <button type="button" class="scroll-right" tabindex="-1" aria-hidden="true" hidden><svg width="9" height="12" viewBox="0 0 9 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 1l5 5-5 5" /></svg></button>
-    </nav><!-- ABOUT / INTRO -->
-    <section id="about">
-      <div class="max-w-6xl mx-auto measure">
-        <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="about-heading-text" class="primary-text-col section-heading">About me</h2>
-        </div>
-        <div class="about-text">
-          <p>
-            Hi there! I'm a CS student who likes building at the layers people don't always see. Right now that's an
-            x86-64 kernel in C, a math language in Rust and a 2D game engine in C++.
-          </p>
-          <p>
-            My most-used project is a tool that moves brushes between painting apps, because I draw too and wanted to
-            keep mine when switching software.
-          </p>
-        </div>
-        <ul class="highlights mt-8 flex flex-col gap-3">
-          <li><span class="accent-col">Open source</span>
-            <span class="desc-text">Merged into the C3 compiler:</span>
-            <a href="https://github.com/c3lang/c3c/pull/2729" target="_blank" rel="noopener noreferrer" class="inline-link">c3c #2729</a>
-          </li>
-          <li><span class="accent-col">Hackathon</span>
-            <span class="desc-text">Overall champion, NUS CFG x Garena Ultimate Hackathon 2026, with</span>
-            <a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank" rel="noopener noreferrer" class="inline-link">Make Jelly</a><span
-              class="desc-text">, a Roblox game by our team 3FPS Studios</span>
-          </li>
-        </ul>
-      </div>
-    </section><!-- PROJECTS -->
-    <section id="projects">
+    </nav><!-- BRUSH CONVERTER -->
+    <section id="brushes">
       <div class="max-w-6xl mx-auto">
-        <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="projects-heading-text" class="primary-text-col section-heading">Projects and games</h2>
+        <h2>Brush Converter</h2>
+        <div class="prose">
+          <p class="lede">Painting apps don't read each other's brushes. This one translates between them, and it's been
+            downloaded over 250 times.</p>
+          <p>Most of the work was finding out what a brush file actually is. Every app has a different answer:</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projects-grid">
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <img src="assets/projects/kernel.png" alt="Screenshot of the x86-64 kernel shell"
-                class="project-thumb" />
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://github.com/VarunVF/x64-kernel" target="_blank"
-                rel="noopener noreferrer" class="title-link">x86-64 Kernel</a></h3>
-            <p class="desc-text mb-4 flex-1">
-              A hobby x86-64 kernel in C, booted with Limine. It currently has paging, physical and virtual memory
-              management, a kernel heap, APIC interrupts, and preemptive multitasking. It starts up a small interactive
-              shell which renders to the framebuffer.
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> C, x86-64 assembly, Limine, QEMU</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://github.com/VarunVF/x64-kernel" target="_blank" rel="noopener noreferrer"
-                class="inline-link">GitHub</a>
-            </div>
+        <table class="formats">
+          <thead>
+            <tr><th scope="col">App</th><th scope="col">What's inside the file</th><th scope="col">Reads</th><th scope="col">Writes</th></tr>
+          </thead>
+          <tbody>
+              <tr>
+                <th scope="row">Procreate<span class="ext">.brush</span></th>
+                <td>A zip file holding a PNG and an Apple property list</td>
+                <td data-label="Reads" class="yes">Yes</td>
+                <td data-label="Writes" class="yes">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Clip Studio Paint<span class="ext">.sut</span></th>
+                <td>A SQLite database</td>
+                <td data-label="Reads" class="yes">Yes</td>
+                <td data-label="Writes" class="no">Not yet</td>
+              </tr>
+              <tr>
+                <th scope="row">Photoshop<span class="ext">.abr</span></th>
+                <td>One long binary stream, with each row of pixels compressed separately</td>
+                <td data-label="Reads" class="yes">Yes</td>
+                <td data-label="Writes" class="no">Not yet</td>
+              </tr>
+              <tr>
+                <th scope="row">GIMP<span class="ext">.gbr</span></th>
+                <td>A simple image format that GIMP documents publicly</td>
+                <td data-label="Reads" class="yes">Yes</td>
+                <td data-label="Writes" class="yes">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Medibang Paint<span class="ext">Brush2.ini</span></th>
+                <td>A config file pointing at inverted bitmaps. The built-in brushes are Lua scripts</td>
+                <td data-label="Reads" class="yes">Yes</td>
+                <td data-label="Writes" class="yes">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">IbisPaint<span class="ext">QR code</span></th>
+                <td>Binary data that starts with "IPBZ". I haven't decoded the rest</td>
+                <td data-label="Reads" class="no">Not yet</td>
+                <td data-label="Writes" class="no">Not yet</td>
+              </tr>
+          </tbody>
+        </table>
+        <div class="pair">
+          <div>
+            <h3>Photoshop was the hard one</h3>
+            <p>If you decompress a whole <code>.abr</code> brush in one go, the picture comes out sheared. Each row has to be
+              decoded on its own, using a table of row lengths stored just before the pixels.</p>
+            <p>My first version took 14 seconds to load a brush file, and I blamed Python. The profiler blamed me: I was making
+              4.4 million tiny file reads. With 30 reads it takes under 5 seconds. <a href="https://varunvf.github.io/blog/is-python-slow/" target="_blank" rel="noopener noreferrer" class="inline-link">I wrote up how I found it</a>.</p>
           </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <img src="assets/projects/brush-converter.png" alt="Screenshot of Brush Converter Tool"
-                class="project-thumb" />
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://github.com/VarunVF/brush_converter" target="_blank"
-                rel="noopener noreferrer" class="title-link">Brush Converter</a></h3>
-            <p class="desc-text mb-4 flex-1">
-              Moves digital art brushes between painting apps. Imports from 5 apps (Procreate, Photoshop, Clip Studio Paint,
-              GIMP and Medibang) and exports to 3. Some formats are undocumented, so I had to dig into the files myself.
-              Over 250 downloads. I wrote up how I made its Photoshop parser faster in
-              <a href="https://varunvf.github.io/blog/is-python-slow/" target="_blank" rel="noopener noreferrer"
-                class="inline-link">Is Python Really That Slow?</a>
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> Python</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://github.com/VarunVF/brush_converter" target="_blank" rel="noopener noreferrer"
-                class="inline-link">GitHub</a>
-              <a href="https://github.com/VarunVF/brush_converter/releases/latest" target="_blank" rel="noopener noreferrer"
-                class="inline-link">Download for Windows</a>
-            </div>
+          <div>
+            <h3>What gets lost</h3>
+            <p>Conversion isn't perfect. Apps have settings the others don't, and for Procreate I'm still guessing which
+              value means minimum brush size. Procreate brushes that use its built-in shapes can't be converted, because the
+              file doesn't include the shape.</p>
+            <p>Reading Clip Studio files builds on <a href="https://github.com/Loperamide/CSPExtract/" target="_blank" rel="noopener noreferrer" class="inline-link">CSPExtract</a>.</p>
           </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <img src="assets/projects/mathfp.svg" alt="Screenshot of MathFP" class="project-thumb" />
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://github.com/VarunVF/mathfp-rs" target="_blank"
-                rel="noopener noreferrer" class="title-link">MathFP</a></h3>
-            <p class="desc-text mb-4 flex-1">
-              A functional scripting language written in Rust, designed to look and feel like math. The lexer and parser
-              are handwritten to give better error messages with line and column numbers. Expressions can also be
-              transpiled to typeset LaTeX. Over 130 tests run in CI.
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> Rust</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://github.com/VarunVF/mathfp-rs" target="_blank" rel="noopener noreferrer"
-                class="inline-link">GitHub</a>
-            </div>
+        </div>
+        <p class="links"><a href="https://github.com/VarunVF/brush_converter/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">Download for Windows</a> <a href="https://github.com/VarunVF/brush_converter" target="_blank" rel="noopener noreferrer" class="inline-link">Code on GitHub</a> <a href="https://github.com/VarunVF/brush_converter/blob/main/notes.md" target="_blank" rel="noopener noreferrer" class="inline-link">My notes on each format</a></p>
+      </div>
+    </section><!-- KERNEL -->
+    <section id="kernel">
+      <div class="max-w-6xl mx-auto">
+        <h2>x86-64 kernel</h2>
+        <div class="prose">
+          <p class="lede">It boots, sets up its own memory and interrupts, switches between tasks, and drops you into a small
+            shell. The blue screen at the top of this page is its real boot log.</p>
+          <p>It's written in C with some assembly, and starts from the Limine bootloader's C template. In the shell,
+            <code>ps</code>, <code>heap</code> and <code>vmm</code> print what the kernel is tracking, and <code>panic</code>
+            crashes it on purpose so I can test the stack trace.</p>
+        </div>
+        <figure class="shell">
+          <img src="assets/projects/kernel.png" width="1340" height="754" loading="lazy"
+            alt="The kernel's shell after running help, ps, timer, heap and vmm, listing two processes, the heap's nodes and its virtual memory regions" />
+        </figure>
+        <div class="pair">
+          <div>
+            <h3>Two bugs I shipped</h3>
+            <p>My frame allocator returned 0 to mean "out of memory", but 0 is also a real physical address. The first frame is
+              now reserved forever, so a good allocation can't look like a failed one. <a href="https://github.com/VarunVF/x64-kernel/commit/b64fd744625d9bb821c4686ba1f72110fa18e407" target="_blank" rel="noopener noreferrer" class="inline-link">See the fix</a>.</p>
+            <p><code>vmm_free</code> freed its own record of a memory region, then kept reading it to work out which pages to
+              unmap. It now frees the record last. <a href="https://github.com/VarunVF/x64-kernel/commit/76fab9e56e775e56fd55db8e9f8da643f52abeb1" target="_blank" rel="noopener noreferrer" class="inline-link">See the fix</a>.</p>
           </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <video id="glgame2d-clip" class="project-thumb game-thumb" muted loop playsinline
-                preload="metadata" poster="assets/projects/glgame2d-poster.jpg" width="960" height="720"
+          <div>
+            <h3>What it can't do yet</h3>
+            <p>There's no userspace, so everything runs with full privileges in one address space. There are no system calls and
+              no filesystem. The heap isn't safe to use from an interrupt handler either.</p>
+          </div>
+        </div>
+        <p class="links"><a href="https://github.com/VarunVF/x64-kernel" target="_blank" rel="noopener noreferrer" class="inline-link">Code on GitHub</a></p>
+      </div>
+    </section><!-- MATHFP -->
+    <section id="mathfp">
+      <div class="max-w-6xl mx-auto">
+        <h2>MathFP</h2>
+        <div class="prose">
+          <p class="lede">A small functional language, written in Rust, that tries to read like the math you'd write on paper.</p>
+        </div>
+        <div class="pair code-pair">
+          <div>
+            <pre><code>fibonacci := n |-&gt; match {
+    n &lt; 2  =&gt; n,
+    n &gt;= 2 =&gt; fibonacci(n-1) + fibonacci(n-2)
+};
+
+println(map(fibonacci, range(0, 10)))
+// [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</code></pre>
+            <p>Functions use the "maps to" arrow, and piecewise definitions are just <code>match</code>. Every function takes
+              one argument, so <code>hypotenuse(3, 4)</code> is shorthand for <code>hypotenuse(3)(4)</code>.</p>
+          </div>
+          <div>
+            <pre><code>&gt;&gt;&gt; y := (2 * (x + 3);
+Parser errors:
+[Line 1, Col 18] Expected ')' after
+parenthesised expression, found ';'</code></pre>
+            <p>I wrote the parser by hand so that a typo gets you an exact position. MathFP can also turn your code into typeset
+              LaTeX, though symbols like π and θ don't come out yet.</p>
+          </div>
+        </div>
+        <p class="links"><a href="https://github.com/VarunVF/mathfp-rs" target="_blank" rel="noopener noreferrer" class="inline-link">Code on GitHub</a> <a href="https://github.com/VarunVF/mathfp-rs/tree/main/examples" target="_blank" rel="noopener noreferrer" class="inline-link">Example scripts</a></p>
+      </div>
+    </section><!-- GAMES -->
+    <section id="games">
+      <div class="max-w-6xl mx-auto">
+        <h2>Games</h2>
+        <ul class="games">
+          <li class="game">
+            <div class="shot"><img src="assets/ashbang.jpg" alt="Two fire-keepers outside a dark castle in Ashbang" width="1280" height="720" loading="lazy" /></div>
+            <div>
+              <h3>Ashbang</h3>
+              <p class="award">7th of 21, NUSGDG Gamecraft 2026</p>
+              <p>A dark platformer where flashbangs light the room and show you hidden steps. Three of us made it in Godot in one week. I turned an awkward mid-air attack into one key press, cut the Level 1 restart from about 4 seconds to almost instant, drew some of the pixel art and built the first version of Level 2.</p>
+              <p class="links"><a href="https://varunvf.itch.io/ashbang" target="_blank" rel="noopener noreferrer" class="inline-link">Play in browser</a></p>
+            </div>
+          </li>
+          <li class="game">
+            <div class="shot"><img src="assets/make-jelly.jpg" alt="Cutting a custard pudding jelly in Make Jelly, with more jellies on the wall behind" width="1280" height="720" loading="lazy" /></div>
+            <div>
+              <h3>Make Jelly</h3>
+              <p class="award">Overall champion, NUS CFG x Garena Ultimate Hackathon 2026</p>
+              <p>A Roblox game about slicing and selling jellies, made by three of us over about 2 months. My part was ideas and playtesting: it got background music because of my playtests, and I pushed for a tutorial.</p>
+              <p class="links"><a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank" rel="noopener noreferrer" class="inline-link">Play on Roblox</a></p>
+            </div>
+          </li>
+          <li class="game">
+            <div class="shot"><video id="glgame2d-clip" class="pixel" muted loop playsinline preload="metadata"
+                poster="assets/projects/glgame2d-poster.jpg" width="960" height="720"
                 aria-label="A character jumping across a tile-based level in the glgame2d demo">
                 <source src="assets/projects/glgame2d.webm" type="video/webm" />
                 <source src="assets/projects/glgame2d.mp4" type="video/mp4" />
-              </video>
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://github.com/VarunVF/glgame2d" target="_blank"
-                rel="noopener noreferrer" class="title-link">glgame2d</a></h3>
-            <p class="desc-text mb-4 flex-1">
-              A 2D game framework in C++ on OpenGL, with sprite and font rendering, Tiled tilemaps, collision and audio.
-              It builds for desktop and the web, and has about 40 Catch2 tests. Maze Runner uses a 3D extension of it.
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> C++, OpenGL, Emscripten</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://github.com/VarunVF/glgame2d" target="_blank" rel="noopener noreferrer"
-                class="inline-link">GitHub</a>
+              </video></div>
+            <div>
+              <h3>glgame2d</h3>
+              <p>My 2D game framework in C++ and OpenGL. It handles sprites, text, Tiled maps, collision and audio, and builds for desktop and the browser.</p>
+              <p class="links"><a href="https://github.com/VarunVF/glgame2d" target="_blank" rel="noopener noreferrer" class="inline-link">Code on GitHub</a></p>
             </div>
-          </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <img src="assets/make-jelly.jpg" alt="Cutting a custard pudding jelly in Make Jelly, with more jellies on the wall behind" class="project-thumb" width="1280" height="720" />
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank"
-                rel="noopener noreferrer" class="title-link">Make Jelly</a></h3>
-            <p class="accent-col mb-2">Overall Champion, NUS CFG x Garena Ultimate Hackathon 2026</p>
-            <p class="desc-text mb-4 flex-1">
-              A Roblox incremental tycoon game: slice and sell jellies, then buy upgrades and auto slicers to find rarer
-              ones. Made in a team of 3 over about 2 months. My playtesting led to adding background music, and I pushed
-              for a tutorial.
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Role:</span> Ideation, playtesting</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://www.roblox.com/games/76290122494040/Make-Jelly" target="_blank" rel="noopener noreferrer" class="inline-link">Play on Roblox</a>
+          </li>
+          <li class="game">
+            <div class="shot"><img src="assets/maze-runner-wide.jpg" alt="Inside the maze in Maze Runner, with an item to collect" width="800" height="450" loading="lazy" /></div>
+            <div>
+              <h3>Maze Runner</h3>
+              <p>Collect everything in a 3D maze before the clock runs out. It uses a 3D extension of glgame2d.</p>
+              <p class="links"><a href="https://varunvf.itch.io/maze-runner" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a></p>
             </div>
-          </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <img src="assets/ashbang.jpg" alt="Two fire-keepers outside a dark castle in Ashbang" class="project-thumb" width="1280" height="720" />
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://varunvf.itch.io/ashbang" target="_blank"
-                rel="noopener noreferrer" class="title-link">Ashbang</a></h3>
-            <p class="accent-col mb-2">7th of 21 at NUSGDG Gamecraft 2026</p>
-            <p class="desc-text mb-4 flex-1">
-              A dark 2D platformer where flashbangs light the room and reveal hidden steps, made in a team of 3 in one week
-              for the theme "bang!". I reworked the awkward mid-air pogo attack into one key press and cut Level 1's
-              restart time from about 4 seconds to almost instant. I also worked on art direction and pixel art, and built
-              the first version of Level 2.
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> Godot</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://varunvf.itch.io/ashbang" target="_blank" rel="noopener noreferrer" class="inline-link">Play in browser</a>
+          </li>
+          <li class="game">
+            <div class="shot"><img src="assets/samsara-tiles.png" alt="A level in Samsara Tiles, with the player's hearts in the corner" class="thumb-top" width="315" height="250" loading="lazy" /></div>
+            <div>
+              <h3>Samsara Tiles</h3>
+              <p>A platformer where something changes every time the level loops. Made in 3 days for GMTK Game Jam 2025. I wrote the code and a level editor, and mineralwater07 designed the maps.</p>
+              <p class="links"><a href="https://varunvf.itch.io/samsara-tiles" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a></p>
             </div>
-          </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <img src="assets/samsara-tiles.png" alt="A level in Samsara Tiles, with the player's hearts in the corner" class="project-thumb thumb-top" width="315" height="250" />
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://varunvf.itch.io/samsara-tiles" target="_blank"
-                rel="noopener noreferrer" class="title-link">Samsara Tiles</a></h3>
-            <p class="desc-text mb-4 flex-1">
-              A 2D platformer where something changes on each loop of the level. Made in 3 days for GMTK Game Jam 2025 with
-              mineralwater07 (map design), on a small framework I made on top of SDL2, plus its own tile-based level editor.
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> C++, SDL2</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://varunvf.itch.io/samsara-tiles" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a>
+          </li>
+          <li class="game">
+            <div class="shot"><img src="assets/graph-it.png" alt="A Graph It! puzzle: points to fit and a choice of functions" class="thumb-bottom" width="315" height="250" loading="lazy" /></div>
+            <div>
+              <h3>Graph It!</h3>
+              <p>Pick the functions whose graphs pass through the points. Made in Python in 3 days for Mini Jam #183.</p>
+              <p class="links"><a href="https://varunvf.itch.io/graph-it" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a></p>
             </div>
-          </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <img src="assets/maze-runner-wide.jpg" alt="Inside the maze in Maze Runner, with an item to collect" class="project-thumb" width="800" height="450" />
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://varunvf.itch.io/maze-runner" target="_blank"
-                rel="noopener noreferrer" class="title-link">Maze Runner</a></h3>
-            <p class="desc-text mb-4 flex-1">
-              A timed 3D maze: collect every item before the clock runs out. Built from scratch on a 3D extension of my
-              glgame2d framework.
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> C++, OpenGL</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://varunvf.itch.io/maze-runner" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a>
-            </div>
-          </div>
-          <div class="glass-card rounded-xl p-6 flex flex-col card-link">
-            <figure class="shot">
-              <img src="assets/graph-it.png" alt="A Graph It! puzzle: points to fit and a choice of functions" class="project-thumb thumb-bottom" width="315" height="250" />
-            </figure>
-            <h3 class="primary-text-col font-bold card-title mb-2"><a href="https://varunvf.itch.io/graph-it" target="_blank"
-                rel="noopener noreferrer" class="title-link">Graph It!</a></h3>
-            <p class="desc-text mb-4 flex-1">
-              Function graphing game: pick the function(s) whose graph fits the given points. Made in 3 days for Mini Jam #183
-              (Calculations).
-            </p>
-            <p class="tech-line mb-3"><span class="desc-text">Tech:</span> Python, pygame-ce</p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <a href="https://varunvf.itch.io/graph-it" target="_blank" rel="noopener noreferrer" class="inline-link">Download on itch.io</a>
-            </div>
-          </div>
-        </div>
-        <p class="desc-text measure-text mt-8">
-          Also built: a <a href="https://github.com/VarunVF/chip8" target="_blank" rel="noopener noreferrer"
-            class="inline-link">CHIP-8 emulator</a> in C, a <a href="https://github.com/VarunVF/RayTracing" target="_blank"
-            rel="noopener noreferrer" class="inline-link">multithreaded ray tracer</a> in C++, <a
-            href="https://github.com/VarunVF/cpu-design" target="_blank" rel="noopener noreferrer"
-            class="inline-link">an assembler</a> for a CPU I designed with a friend, and <a
-            href="https://github.com/VarunVF/earshot" target="_blank" rel="noopener noreferrer"
-            class="inline-link">Earshot</a>, an offline Android music player for practising along to songs, built with
-          Claude Code.
-        </p>
-        <p class="mt-8"><a href="https://varunvf.itch.io/" target="_blank" rel="noopener noreferrer"
-            class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">View my itch.io profile</a></p>
+          </li>
+        </ul>
+      </div>
+    </section><!-- OTHER -->
+    <section id="other">
+      <div class="max-w-6xl mx-auto">
+        <h2>Other things</h2>
+        <ul class="other">
+          <li>A change to the C3 compiler, so that writing <code>=</code> when you meant <code>==</code> in an <code>if</code> is
+            now an error. <a href="https://github.com/c3lang/c3c/pull/2729" target="_blank" rel="noopener noreferrer" class="inline-link">Merged in c3c #2729</a></li>
+          <li><a href="https://github.com/VarunVF/cpu-design" target="_blank" rel="noopener noreferrer" class="inline-link">An assembler</a> for a CPU I designed with a friend</li>
+          <li><a href="https://github.com/VarunVF/chip8" target="_blank" rel="noopener noreferrer" class="inline-link">A CHIP-8 emulator</a> in C</li>
+          <li><a href="https://github.com/VarunVF/RayTracing" target="_blank" rel="noopener noreferrer" class="inline-link">A multithreaded ray tracer</a> in C++</li>
+          <li><a href="https://github.com/VarunVF/earshot" target="_blank" rel="noopener noreferrer" class="inline-link">Earshot</a>, an offline Android music player for practising along to songs, built with Claude Code</li>
+        </ul>
       </div>
     </section><!-- EXPERIENCE -->
     <section id="experience">
       <div class="max-w-6xl mx-auto measure">
-        <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 class="primary-text-col section-heading">Experience</h2>
-        </div>
+        <h2>Experience</h2>
         <div class="job">
           <div class="job-head">
             <h3 class="primary-text-col font-bold job-title">Project Team Lead</h3>
@@ -292,7 +294,7 @@
           <p class="accent-col mb-3">Singapore Army, 6AMB Innovation Project Team</p>
           <ul class="job-list desc-text">
             <li>Took over as sole developer after the original leads left, then recommended and helped onboard a new teammate</li>
-            <li>Led development of a new front-end for FIRMS, a portable AI-powered marksmanship trainer that gives trainers
+            <li>Led development of a new front-end for FIRMS, a portable marksmanship trainer that gives trainers
               and trainees real-time feedback</li>
             <li>Helped improve the machine learning models by visualising the data and cleaning out suspect values</li>
           </ul>
@@ -308,34 +310,10 @@
           </ul>
         </div>
       </div>
-    </section><!-- SKILLS -->
-    <section id="skills">
-      <div class="max-w-6xl mx-auto measure">
-        <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="skills-heading-text" class="primary-text-col section-heading">Skills</h2>
-        </div>
-        <dl class="skill-list">
-          <div class="skill-row">
-            <dt class="primary-text-col">Languages</dt>
-            <dd class="desc-text">C, C++, Rust, Python, x86-64 assembly</dd>
-          </div>
-          <div class="skill-row">
-            <dt class="primary-text-col">Tools</dt>
-            <dd class="desc-text">Git, GDB, Linux, CMake, Make, QEMU</dd>
-          </div>
-          <div class="skill-row">
-            <dt class="primary-text-col">Also used</dt>
-            <dd class="desc-text">Java, OpenGL, GLSL, JavaScript, Godot</dd>
-          </div>
-        </dl>
-      </div>
     </section><!-- BLOG -->
     <section id="blog">
       <div class="max-w-6xl mx-auto measure">
-        <div class="flex items-center gap-4 mb-6 sm:mb-8">
-          <h2 id="blog-heading-text" class="primary-text-col section-heading">Latest articles
-          </h2>
-        </div>
+        <h2>Writing</h2>
         <ul class="article-list">
           <li>
             <time datetime="2026-10-20" class="desc-text">Oct 20, 2026</time>
@@ -360,12 +338,12 @@
           </li>
         </ul>
         <!-- View all posts -->
-        <p class="mt-8"><a href="https://varunvf.github.io/blog/" class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">View all articles</a></p>
+        <p class="mt-8"><a href="https://varunvf.github.io/blog/" class="btn transparent-btn px-6 py-3 text-sm font-bold">View all articles</a></p>
       </div>
     </section><!-- FOOTER / CONTACT -->
     <footer id="contact" class="bottom-bar">
       <div class="max-w-6xl mx-auto measure">
-        <h2 class="primary-text-col section-heading mb-4">Contact</h2>
+        <h2>Contact</h2>
         <p class="desc-text mb-5">Looking for a summer 2027 software engineering internship, especially in systems, embedded or games. Email is the best way to reach me.</p>
         <p class="text-lg mb-5">
           <a id="link-email" href="mailto:iyervarunravi@gmail.com" class="inline-link"><span
@@ -373,16 +351,17 @@
         </p>
         <div class="flex flex-wrap gap-3 mb-10">
           <a href="https://www.linkedin.com/in/varun-ravi-878461286/" target="_blank" rel="noopener noreferrer"
-            class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">LinkedIn</a>
+            class="btn transparent-btn px-6 py-3 text-sm font-bold">LinkedIn</a>
           <a href="https://github.com/VarunVF" target="_blank" rel="noopener noreferrer"
-            class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">GitHub</a>
+            class="btn transparent-btn px-6 py-3 text-sm font-bold">GitHub</a>
           <a href="varun-ravi-resume.pdf" target="_blank" rel="noopener noreferrer"
-            class="btn transparent-btn px-6 py-3 rounded-lg text-sm font-bold">Resume</a>
+            class="btn transparent-btn px-6 py-3 text-sm font-bold">Resume</a>
         </div>
         <p class="desc-text text-sm">
-          © 2026 Varun Ravi ·
+          © 2026 Varun Ravi.
           <a href="https://github.com/VarunVF/portfolio" target="_blank" rel="noopener noreferrer"
-            class="hover:text-[var(--accent)] transition-colors">Site source</a>
+            class="inline-link">Site source</a>.
+          The headings use the 8x8 bitmap font from my kernel.
         </p>
       </div>
     </footer>
