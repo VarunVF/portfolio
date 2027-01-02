@@ -104,7 +104,7 @@
             <div>
               <h3 class="primary-text-col font-bold card-title">x86-64 Kernel</h3>
               <p class="desc-text">I always wanted to understand how operating systems really work. Videos and tutorials were good for a high-level understanding, but I wanted to go more in depth, and to challenge myself with what I thought was a very hard project.</p>
-              <p class="desc-text">So far it has paging, physical and virtual memory management, a kernel heap, APIC interrupts and preemptive multitasking, and it starts up a small interactive shell. Multitasking was one of the challenging parts: I had two test tasks taking turns to print, and when both wrote to the serial port at the same time, it crashed the emulator.</p>
+              <p class="desc-text">So far it has paging, physical and virtual memory management, a kernel heap, APIC interrupts and preemptive multitasking, and it starts up a small interactive shell. Multitasking was one of the challenging parts: I had two test tasks taking turns to print, and when one was interrupted in the middle of printing, the other could end up writing past the end of the screen's memory, which crashed the emulator.</p>
               <p class="tech-line"><span class="desc-text">Tech:</span> C, x86-64 assembly, Limine, QEMU</p>
               <p class="entry-links">
                 <a href="https://github.com/VarunVF/x64-kernel" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a>
