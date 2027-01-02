@@ -17,24 +17,26 @@ document.fonts.ready.then(updateArrows);
 
 
 // Email address copying
-document.getElementById('link-email').addEventListener('click', () => {
-    const display = document.getElementById('email-display');
-    const oldDisplayText = display.textContent;
-    const oldDisplayColor = display.style.color;
+const emailLink = document.getElementById('link-email');
+const emailDisplay = document.getElementById('email-display');
+const emailText = emailDisplay.textContent;
+let emailResetTimer;
 
-    // remove "mailto:" before writing to clipboard
-    const email = document.getElementById('link-email').href.replace("mailto:", "");
-    navigator.clipboard.writeText(email).then(() => {
-        // Visual feedback
-        display.style.color = 'var(--text-primary)';
-        display.textContent = 'Copied!';
+emailLink.addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(emailText);
+    } catch {
+        return; // no clipboard access: the mailto link still opens
+    }
 
-        // Reset after 2 seconds
-        setTimeout(() => {
-            display.style.color = oldDisplayColor;
-            display.textContent = oldDisplayText;
-        }, 2000);
-    });
+    // Visual feedback, reset after 2 seconds
+    emailDisplay.style.color = 'var(--text-primary)';
+    emailDisplay.textContent = 'Copied!';
+    clearTimeout(emailResetTimer);
+    emailResetTimer = setTimeout(() => {
+        emailDisplay.style.color = '';
+        emailDisplay.textContent = emailText;
+    }, 2000);
 });
 
 

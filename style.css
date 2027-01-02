@@ -36,12 +36,13 @@ body {
     background-color: var(--bg-primary);
 }
 
-/* Same palette as the blog (varunvf.github.io, src/styles/global.css) */
+/* Same palette as the blog (varunvf.github.io, src/styles/global.css). Keep the two in step:
+   --text-primary is its --gray-light, --text-muted its --gray, --surface its --black. */
 :root {
     --bg-primary: rgb(7, 9, 13);
     --surface: rgb(15, 18, 25);
     --text-primary: rgb(229, 233, 240);
-    --text-secondary: rgb(168, 178, 202);
+    --text-muted: rgb(96, 115, 159);
     --accent: #92a5fa;
     --accent-mid: #22327a;
     --accent-dark: #0a0d3d;
@@ -49,7 +50,6 @@ body {
 
     /* The x86-64 kernel's framebuffer colours, taken from its screenshot. Used only by the hero. */
     --kernel-blue: #000077;
-    --kernel-white: #ffffff;
 }
 
 .primary-text-col {
@@ -97,11 +97,22 @@ body {
 
 .detail-font {
     font-family: 'Atkinson', ui-sans-serif, system-ui, sans-serif;
-    line-height: 1.6;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+    .detail-font {
+        font-size: 18px;
+    }
 }
 
 .desc-text {
-    color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.date {
+    color: var(--text-muted);
 }
 
 /* Header: same sizes and layout as the blog's (src/components/Header.astro). Keep the two in step. */
@@ -239,80 +250,21 @@ html {
     border-top: 1px solid var(--line);
 }
 
-/* Cards */
-.glass-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: border-color 0.2s ease;
-}
-
-/* Whole card is clickable: the title link stretches over it (see .title-link::after).
-   Only cards with a link react to hover. */
-.card-link {
-    position: relative;
-}
-
-.card-link:hover {
-    border-color: var(--accent);
-}
-
-/* Keyboard focus on the title link outlines the whole card, since the whole card is the link */
-.card-link:has(.title-link:focus-visible) {
-    border-color: var(--accent);
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-/* With reduced motion the glgame2d clip shows its controls instead of playing; keep them clickable */
-.card-link video[controls] {
-    position: relative;
-    z-index: 1;
-}
-
-/* Other links in the card sit above the stretched title link so they stay clickable */
-.card-link a:not(.title-link) {
-    position: relative;
-    z-index: 1;
-}
-
 /* Screenshot frame */
 .shot {
     overflow: hidden;
-    border: 1px solid var(--line);
+    /* Drawn over the picture, so the picture keeps the full column width. The glgame2d clip is
+       recorded at 4x for that width (288px), which keeps its pixels even. */
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
     border-radius: 8px;
     background: var(--accent-dark);
 }
 
-.shot {
-    margin-bottom: 1rem;
-}
-
-/* Card titles look like plain text until the card is hovered or focused */
-.title-link {
-    text-underline-offset: 3px;
-}
-
-.title-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-}
-
-.card-link:hover .title-link,
-.title-link:focus-visible {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-}
-
-/* The card outline shows focus instead */
-.title-link:focus-visible {
-    outline: none;
-}
-
-/* "Tech: ..." line on project cards */
+/* "Tech: ..." line on projects and games */
 .tech-line {
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: 0.8em;
     color: var(--accent);
 }
 
@@ -322,22 +274,6 @@ html {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     background: var(--surface);
-}
-
-/* Where to crop screenshots that are not 16:9 */
-.thumb-top {
-    object-position: top;
-}
-
-/* Graph It!: crop the window title bar off instead of the game */
-.thumb-bottom {
-    object-position: bottom;
-}
-
-/* Pixel-art gameplay clip: keep pixels crisp, frame the ground rather than the sky */
-.game-thumb {
-    image-rendering: pixelated;
-    object-position: 50% 70%;
 }
 
 /* Buttons */
@@ -370,43 +306,74 @@ html {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: rgba(146, 165, 250, 0.5);
 }
 
-.inline-link:hover {
-    text-decoration-color: var(--accent);
-}
-
-/* Type scale: 14 / 16 / 18 / 21 / 24 / 36 / 48 / 72px */
+/* Heading sizes are steps of the blog's scale: 1.25 / 1.563 / 1.953 / 3.052em */
 .section-heading {
-    font-size: 1.5rem;
+    font-size: 1.953em;
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.01em;
-}
-
-@media (min-width: 40rem) {
-    .section-heading {
-        font-size: 2.25rem;
-    }
 }
 
 .card-title {
-    font-size: 1.3125rem;
-    line-height: 1.3;
+    font-size: 1.25em;
+    line-height: 1.2;
 }
 
 .job-title {
-    font-size: 1.125rem;
+    font-size: 1.25em;
+    line-height: 1.2;
 }
 
-/* About */
-.about-text {
-    font-size: 1.125rem;
+/* Projects and games: screenshot on the left, text on the right. Stacked on phones. */
+.entry {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: start;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--line);
 }
 
-.about-text p + p {
+.entry:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.entry > div {
+    max-width: 44rem;
+}
+
+.entry .desc-text {
+    margin-top: 0.5rem;
+}
+
+.entry p.desc-text + p.desc-text {
     margin-top: 1rem;
+}
+
+.entry .tech-line {
+    margin-top: 1rem;
+}
+
+.entry .tech-line .desc-text {
+    margin-top: 0;
+}
+
+.entry-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+    .entry {
+        grid-template-columns: 15rem 1fr;
+    }
+
+    .entry-main {
+        grid-template-columns: 18rem 1fr;
+    }
 }
 
 /* Articles */
@@ -418,7 +385,6 @@ html {
 }
 
 .article-list a {
-    font-size: 1.125rem;
     font-weight: 700;
 }
 
@@ -449,7 +415,7 @@ section {
     padding: 1.75rem 1.5rem;
 }
 
-/* Every section shares the same left edge (the 6xl container).
+/* Every section shares the same left edge (the 5xl container).
    Text-heavy sections keep their lines readable by capping each child's width instead of re-centring. */
 .measure > *,
 .measure-text {
@@ -496,23 +462,20 @@ section {
 }
 
 .hero-name {
-    color: var(--kernel-white);
-    font-size: 3rem;
+    color: var(--text-primary);
+    font-size: 3.052em;
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
 }
 
-.hero-tagline {
-    margin-top: 1rem;
-    color: var(--accent);
-    font-size: 1.3125rem;
-    line-height: 1.4;
+.hero-intro {
+    margin-top: 0.75rem;
+    line-height: 1.6;
 }
 
 .hero-meta {
     margin-top: 1.25rem;
-    color: var(--text-secondary);
+    color: var(--accent);
 }
 
 .hero-actions {
@@ -522,7 +485,8 @@ section {
     margin-top: 2rem;
 }
 
-/* Phones and tablets: the log sits under the text at 1x, lined up with the text */
+/* Phones and tablets: the log sits under the text, lined up with it. 1x on phones, whose dense
+   screens keep it readable; 2x elsewhere (below). */
 .hero-shell {
     position: relative;
     height: 16rem;
@@ -544,13 +508,18 @@ section {
     opacity: 0.6;
 }
 
-@media (min-width: 40rem) {
-    .hero-name {
-        font-size: 4.5rem;
+/* At 1x on an ordinary monitor, browser zoom (e.g. 120%) makes the dots of the font uneven, so use 2x */
+@media (min-width: 40rem), (max-resolution: 1.9dppx) {
+    .hero-shell {
+        /* 18 whole rows of 16px plus the 1.5rem gap, so the top row is not cut in half */
+        height: 19.5rem;
     }
 
-    .hero-tagline {
-        font-size: 1.5rem;
+    .hero-shell img {
+        /* At 2x the last line ends 896px down the 1600px image */
+        bottom: calc(1.5rem - 704px);
+        width: 2560px;
+        height: 1600px;
     }
 }
 
@@ -568,7 +537,7 @@ section {
     }
 
     .hero-text {
-        max-width: 30rem;
+        max-width: 33rem;
     }
 
     .hero-shell {
@@ -577,7 +546,7 @@ section {
         bottom: 0;
         /* Text column's left edge (same as every section) plus the text width and a gap.
            Rounded to a whole pixel: a half-pixel offset would blur the bitmap font */
-        left: round(down, 1.5rem + max(0px, (100% - 3rem - 72rem) / 2) + 33rem, 1px);
+        left: round(down, 1.5rem + max(0px, (100% - 3rem - 64rem) / 2) + 36rem, 1px);
         right: 0;
         height: auto;
         margin: 0;
@@ -585,13 +554,25 @@ section {
 
     .hero-shell img {
         left: 0;
-        /* At 2x the last line ends 896px down the 1600px image; keep it 3rem above the band's edge */
+        /* Last line 3rem above the band's edge */
         bottom: calc(3rem - 704px);
-        width: 2560px;
-        height: 1600px;
     }
 }
 
-#contact {
-    padding: 3rem 1.5rem 2rem;
+#contact > div {
+    /* The padding sits inside the container here, so add it to the width to keep the same left edge */
+    max-width: 67rem;
+    padding: 3rem 1.5rem;
+}
+
+/* Same as the blog's footer (src/components/Footer.astro) */
+.site-footer {
+    padding: 2em 1em 6em;
+    background: linear-gradient(var(--surface), var(--bg-primary));
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.site-footer a:hover {
+    color: var(--accent);
 }
