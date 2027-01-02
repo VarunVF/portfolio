@@ -98,7 +98,7 @@
                 <th scope="row">Procreate<span class="ext">.brush</span></th>
                 <td>A zip file holding a PNG and an Apple property list</td>
                 <td data-label="Reads" class="yes">Yes</td>
-                <td data-label="Writes" class="yes">Yes</td>
+                <td data-label="Writes" class="yes">Tip only</td>
               </tr>
               <tr>
                 <th scope="row">Clip Studio Paint<span class="ext">.sut</span></th>
@@ -142,8 +142,9 @@
           </div>
           <div>
             <h3>What gets lost</h3>
-            <p>Conversion isn't perfect. Apps have settings the others don't, and for Procreate I'm still guessing which
-              value means minimum brush size. Procreate brushes that use its built-in shapes can't be converted, because the
+            <p>Conversion isn't perfect. Saving to Procreate only keeps the brush's name and tip for now, so
+              you have to set the size, opacity, spacing and pressure again. When reading Procreate brushes, I'm still
+              guessing which value means minimum brush size. Procreate brushes that use its built-in shapes can't be converted, because the
               file doesn't include the shape.</p>
             <p>Reading Clip Studio files builds on <a href="https://github.com/Loperamide/CSPExtract/" target="_blank" rel="noopener noreferrer" class="inline-link">CSPExtract</a>.</p>
           </div>
