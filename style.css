@@ -239,42 +239,6 @@ html {
     border-top: 1px solid var(--line);
 }
 
-/* Cards */
-.glass-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: border-color 0.2s ease;
-}
-
-/* Whole card is clickable: the title link stretches over it (see .title-link::after).
-   Only cards with a link react to hover. */
-.card-link {
-    position: relative;
-}
-
-.card-link:hover {
-    border-color: var(--accent);
-}
-
-/* Keyboard focus on the title link outlines the whole card, since the whole card is the link */
-.card-link:has(.title-link:focus-visible) {
-    border-color: var(--accent);
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-/* With reduced motion the glgame2d clip shows its controls instead of playing; keep them clickable */
-.card-link video[controls] {
-    position: relative;
-    z-index: 1;
-}
-
-/* Other links in the card sit above the stretched title link so they stay clickable */
-.card-link a:not(.title-link) {
-    position: relative;
-    z-index: 1;
-}
-
 /* Screenshot frame */
 .shot {
     overflow: hidden;
@@ -283,33 +247,7 @@ html {
     background: var(--accent-dark);
 }
 
-.shot {
-    margin-bottom: 1rem;
-}
-
-/* Card titles look like plain text until the card is hovered or focused */
-.title-link {
-    text-underline-offset: 3px;
-}
-
-.title-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-}
-
-.card-link:hover .title-link,
-.title-link:focus-visible {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-}
-
-/* The card outline shows focus instead */
-.title-link:focus-visible {
-    outline: none;
-}
-
-/* "Tech: ..." line on project cards */
+/* "Tech: ..." line on projects and games */
 .tech-line {
     font-family: var(--font-mono);
     font-size: 0.875rem;
@@ -400,13 +338,55 @@ html {
     font-size: 1.125rem;
 }
 
-/* About */
-.about-text {
-    font-size: 1.125rem;
+/* Projects and games: screenshot on the left, text on the right. Stacked on phones. */
+.entry {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: start;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--line);
 }
 
-.about-text p + p {
+.entry:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.entry > div {
+    max-width: 44rem;
+}
+
+.entry .desc-text {
+    margin-top: 0.5rem;
+}
+
+.entry p.desc-text + p.desc-text {
     margin-top: 1rem;
+}
+
+.entry .tech-line {
+    margin-top: 1rem;
+}
+
+.entry .tech-line .desc-text {
+    margin-top: 0;
+}
+
+.entry-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+    .entry {
+        grid-template-columns: 16rem 1fr;
+    }
+
+    .entry-main {
+        grid-template-columns: 22rem 1fr;
+    }
 }
 
 /* Articles */
