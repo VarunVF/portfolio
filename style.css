@@ -495,7 +495,8 @@ section {
     margin-top: 2rem;
 }
 
-/* Phones and tablets: the log sits under the text at 1x, lined up with the text */
+/* Phones and tablets: the log sits under the text, lined up with it. 1x on phones, whose dense
+   screens keep it readable; 2x elsewhere (below). */
 .hero-shell {
     position: relative;
     height: 16rem;
@@ -515,6 +516,21 @@ section {
     /* The band's blue shows through: the background still matches exactly, and the log
        text dims a little so the name reads first */
     opacity: 0.6;
+}
+
+/* At 1x on an ordinary monitor, browser zoom (e.g. 120%) makes the dots of the font uneven, so use 2x */
+@media (min-width: 40rem), (max-resolution: 1.9dppx) {
+    .hero-shell {
+        /* 18 whole rows of 16px plus the 1.5rem gap, so the top row is not cut in half */
+        height: 19.5rem;
+    }
+
+    .hero-shell img {
+        /* At 2x the last line ends 896px down the 1600px image */
+        bottom: calc(1.5rem - 704px);
+        width: 2560px;
+        height: 1600px;
+    }
 }
 
 /* Wide screens: the log fills the band to the right of the text at 2x and runs off the edge */
@@ -548,10 +564,8 @@ section {
 
     .hero-shell img {
         left: 0;
-        /* At 2x the last line ends 896px down the 1600px image; keep it 3rem above the band's edge */
+        /* Last line 3rem above the band's edge */
         bottom: calc(3rem - 704px);
-        width: 2560px;
-        height: 1600px;
     }
 }
 
