@@ -171,8 +171,8 @@
           <div>
             <h3>Three bugs</h3>
             <p>To test multitasking, I made two tasks that took turns printing. At some point both wrote to the serial port at the
-              same time, and that crashed the whole emulator. The fix was to turn interrupts off around each print, so neither
-              task could be stopped halfway. <a href="https://github.com/VarunVF/x64-kernel/commit/0bf258242f49773fa1d11870b543178517645e9c" target="_blank" rel="noopener noreferrer" class="inline-link">See the two tasks</a>.</p>
+              same time, and that crashed the whole emulator. In the version I committed, each one turns interrupts off while it
+              prints. The kernel itself doesn't do that yet, because it only runs the shell and an idle task. <a href="https://github.com/VarunVF/x64-kernel/commit/0bf258242f49773fa1d11870b543178517645e9c" target="_blank" rel="noopener noreferrer" class="inline-link">See the two tasks</a>.</p>
             <p>My frame allocator returned 0 to mean "out of memory", but 0 is also a real physical address. The first frame is
               now reserved forever, so a good allocation can't look like a failed one. <a href="https://github.com/VarunVF/x64-kernel/commit/b64fd744625d9bb821c4686ba1f72110fa18e407" target="_blank" rel="noopener noreferrer" class="inline-link">See the fix</a>.</p>
             <p><code>vmm_free</code> freed its own record of a memory region, then kept reading it to work out which pages to
