@@ -276,16 +276,6 @@ html {
     background: var(--surface);
 }
 
-/* Where to crop screenshots that are not 16:9 */
-.thumb-top {
-    object-position: top;
-}
-
-/* Graph It!: crop the window title bar off instead of the game */
-.thumb-bottom {
-    object-position: bottom;
-}
-
 /* Buttons */
 .btn {
     display: inline-flex;
